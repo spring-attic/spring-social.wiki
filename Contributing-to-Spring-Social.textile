@@ -7,7 +7,7 @@ h1. Step-by-step (the short version)
 # Fork the project on GitHub (click the Fork button )
 # Clone your fork locally (<code>$ git clone --recursive git@github.com:you/spring-social.git</code>)
 # cd into your local repository (<code>$ cd spring-social</code>)
-# Link with the upstream repository (<code>$ git remote add upstream git://github.com/spring-social/spring-social.git</code>)
+# Link with the upstream repository (<code>$ git remote add upstream git://github.com/SpringSource/spring-social.git</code>)
 # Create a branch for your work (<code>$ git checkout -b my-work</code>). Choose a name more appropriate to the work you're doing than "my-work".
 # Develop on your branch (not on master!)
 # Commit changes to the branch (<code>$ git add . ; git commit -m 'commit message'</code>)
@@ -71,7 +71,7 @@ p. While you work on your changes, changes will accumulate on the Spring Social 
 
 <pre>
 <code>
-$ git remote add upstream git://github.com/spring-social/spring-social.git
+$ git remote add upstream git://github.com/SpringSource/spring-social.git
 </code>
 </pre>
 
