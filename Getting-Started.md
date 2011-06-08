@@ -78,7 +78,7 @@ Commons Codec is a required dependency when working with OAuth 1-based service p
     
 	@Bean
 	@Scope(value="request")
-	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal") Principal user) {
+	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
 	   return usersConnectionRepository().createConnectionRepository(user.getName());
 	}	
 
