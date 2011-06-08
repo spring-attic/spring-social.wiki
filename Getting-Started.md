@@ -1,4 +1,4 @@
-The following steps will get you up and running with Spring Social in your web application. It assumes that you're familiar with Spring and Spring MVC and will be adding Spring Social to an existing Spring MVC application.
+The following steps will get you up and running with Spring Social in your web application. It assumes that you're familiar with Spring, Spring MVC, and Spring Java Configuration. It also assumes that you will be adding Spring Social to an existing Spring MVC application.
 
 ## 1. Add Spring Social Dependencies
 
@@ -54,39 +54,37 @@ Commons Codec is a required dependency when working with OAuth 1-based service p
 
 ### ConnectController
 
-    <bean id="connectController" class="org.springframework.social.connect.web.ConnectController">
-      <constructor-arg value="${application.url}" />
-    </bean>
+	@Bean
+	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider, ProfilePictureService profilePictureService) {
+	   return new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
+	}
 
 ### Connection Factory Registry and Provider Connection Factories
-    <bean id="connectionFactoryLocator" class="org.springframework.social.connect.support.ConnectionFactoryRegistry">
-      <property name="connectionFactories">
-        <list>
-          <bean class="org.springframework.social.twitter.connect.TwitterConnectionFactory">
-            <constructor-arg value="${twitter.consumerKey}" />
-            <constructor-arg value="${twitter.consumerSecret}" />				
-          </bean>
-          <bean class="org.springframework.social.facebook.connect.FacebookConnectionFactory">
-            <constructor-arg value="${facebook.appId}" />
-            <constructor-arg value="${facebook.appSecret}" />				
-          </bean>
-        </list>
-      </property>
-    </bean>
+	@Bean
+	public ConnectionFactoryLocator connectionFactoryLocator() {
+	   ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
+	   registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"), environment.getProperty("twitter.consumerSecret")));
+	   registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"), environment.getProperty("facebook.appSecret")));
+	   return registry;
+	}
+
 
 ### Connection Repository
 
-    <bean id="usersConnectionRepository" class="org.springframework.social.connect.jdbc.JdbcUsersConnectionRepository">
-      <constructor-arg ref="dataSource" />
-      <constructor-arg ref="connectionFactoryLocator" />
-      <constructor-arg ref="textEncryptor" />
-    </bean>
+	@Bean
+	public UsersConnectionRepository usersConnectionRepository() {
+	   return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
+	}
     
-    <bean id="connectionRepository" 
-          factory-bean="usersConnectionRepository" factory-method="createConnectionRepository" 
-          scope="request">
-      <constructor-arg value="#{request.userPrincipal}" />
-    </bean>	
+	@Bean
+	@Scope(value="request")
+	public ConnectionRepository connectionRepository() {
+	   Account account = AccountUtils.getCurrentAccount();
+	   if (account == null) {
+	      throw new IllegalStateException("Unable to get a ConnectionRepository: no user signed in");
+	   }
+	   return usersConnectionRepository().createConnectionRepository(account.getName());
+	}	
 
 ## 3. Create Provider Connection Views 
 
