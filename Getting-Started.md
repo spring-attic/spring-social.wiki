@@ -55,7 +55,7 @@ Commons Codec is a required dependency when working with OAuth 1-based service p
 ### ConnectController
 
 	@Bean
-	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider, ProfilePictureService profilePictureService) {
+	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
 	   return new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
@@ -78,12 +78,8 @@ Commons Codec is a required dependency when working with OAuth 1-based service p
     
 	@Bean
 	@Scope(value="request")
-	public ConnectionRepository connectionRepository() {
-	   Account account = AccountUtils.getCurrentAccount();
-	   if (account == null) {
-	      throw new IllegalStateException("Unable to get a ConnectionRepository: no user signed in");
-	   }
-	   return usersConnectionRepository().createConnectionRepository(account.getName());
+	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal") Principal user) {
+	   return usersConnectionRepository().createConnectionRepository(user.getName());
 	}	
 
 ## 3. Create Provider Connection Views 
