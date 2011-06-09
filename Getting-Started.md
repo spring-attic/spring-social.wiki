@@ -112,7 +112,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A request-scoped bean that provides access to the current user's connections
+		 * A request-scoped bean that provides access to the current user's connections.
 		 */
 		@Bean
 		@Scope(value="request")
@@ -121,7 +121,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A request-scoped bean representing the primary Facebook binding for the current user.
+		 * A request-scoped bean representing the current user's primary Facebook binding.
 		 */
 		@Bean
 		@Scope(value="request")	
@@ -131,7 +131,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A proxy to the request-scoped Twitter binding for the current user.
+		 * A proxy to a request-scoped bean representing the current user's primary Twitter binding.
 		@Bean
 		@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 		public Twitter twitter() {
