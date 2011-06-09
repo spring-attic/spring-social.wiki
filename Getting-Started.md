@@ -108,7 +108,7 @@ Add one or more request-scoped beans for *current* user API bindings. Facebook i
 		return connection != null ? connection.getApi() : null;
 	}
 
-Add controllers that allow users connecting to to providers:
+Add ConnectController that allows users to connect to providers:
 
 	/**
 	 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
