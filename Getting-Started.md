@@ -92,9 +92,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		private Environment environment;
 	
 		/**
-		 * The locator for SaaS provider connection factories.
-		 * When support for a new provider is added to the application, simply register the corresponding {@link ConnectionFactory} here.
-		 * The current Environment is used to lookup the credentials assigned to the Greenhouse application by each provider during application registration.
+		 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
 		 */
 		@Bean
 		public ConnectionFactoryLocator connectionFactoryLocator() {
@@ -108,8 +106,6 @@ If you're not already using Spring Security to secure your application, you'll n
 	
 		/**
 		 * The shared store for users' connection information.
-		 * Uses a RDBMS-based store accessed with Spring's JdbcTemplate.
-		 * The returned repository encrypts the data using the configured {@link TextEncryptor}.
 		 */
 		@Bean
 		public UsersConnectionRepository usersConnectionRepository() {
@@ -117,9 +113,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A request-scoped bean that provides the data access interface to the current user's connections
-		 * Note this bean is not a scoped-proxy, so it is NOT instantiated at application startup and may only be obtained in the context of a web request.
-		 * This is achieved by injecting a reference to javax.inject.Provider&lt;ConnectionRepository&gt; into other objects that need a {@link ConnectionRepository}.
+		 * A request-scoped bean that provides access to the current user's connections
 		 */
 		@Bean
 		@Scope(value="request")
@@ -128,10 +122,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A request-scoped bean representing the API binding to Facebook for the current user.
-		 * Note this bean is not a scoped-proxy, so it is NOT instantiated at application startup and may only be obtained in the context of a web request.
-		 * This is achieved by injecting a reference to javax.inject.Provider&lt;Facebook&gt; into other objects.
-		 * Returns null if the current user is not connected to Facebook.
+		 * A request-scoped bean representing the primary Facebook binding for the current user.
 		 */
 		@Bean
 		@Scope(value="request")	
@@ -141,11 +132,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * A proxy to the request-scoped API binding to Twitter for the current user.
-		 * Since it is a scoped-proxy, references to this bean MAY be injected at application startup time.
-		 * The target is an authorized {@link Twitter} instance if the current user has connected his or her account with a Twitter account.
-		 * Otherwise, the target is a new TwitterTemplate that can invoke operations that do not require authorization.
-		 */
+		 * A proxy to the request-scoped Twitter binding for the current user.
 		@Bean
 		@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 		public Twitter twitter() {
@@ -154,9 +141,7 @@ If you're not already using Spring Security to secure your application, you'll n
 		}
 
 		/**
-		 * The Spring MVC Controller that coordinates connections to service providers on behalf of users.
-		 * @param connectionRepositoryProvider needed to persist new connections
-		 * @param profilePictureService needed by the {@link FacebookConnectInterceptor} to make the user's Facebook profile picture their Greenhouse profile picture.
+		 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
 		 */
 		@Bean
 		public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvidere) {
@@ -166,8 +151,6 @@ If you're not already using Spring Security to secure your application, you'll n
 
 		/**
 		 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
-		 * @param connectionFactoryLocatorProvider needed to create connections and restore them from their persistent form.
-		 * @param connectionRepositoryProvider needed to persist new connections
 		 */
 		@Bean
 		public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider,
