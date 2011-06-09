@@ -46,16 +46,6 @@ Next, add the Spring Security Core module. This is required for encrypting conne
       <version>${spring-security.version}</version>
     </dependency>
 
-### Apache Commons Codec Module (OAuth 1 only)
-
-If you will be working with OAuth1 providers, such as Twitter, LinkedIn, and TripIt, add Commons Codec:
-
-    <dependency>
-      <groupId>commons-codec</groupId>
-      <artifactId>commons-codec</artifactId>
-      <version>${commons-code.version}</version>
-    </dependency>
-
 ## 2. Configure Spring Social Beans
 
 ### ConnectController
