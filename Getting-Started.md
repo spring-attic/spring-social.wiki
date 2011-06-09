@@ -30,7 +30,7 @@ Next, add one or more service providers. Choose the providers you want your appl
       <version>${org.springframework.social.facebook-version}</version>
     </dependency>
 
-### Next, add the core Spring Security module. This is required for encrypting connection credentials when persisting them to a ConnectionRepository:
+Next, add the Spring Security Core module. This is required for encrypting connection credentials when persisting them to a ConnectionRepository. Version 3.1 or > is required.
 
     <dependency>
       <groupId>org.springframework.security</groupId>
