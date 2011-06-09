@@ -36,13 +36,13 @@ Next, add the provider modules for the providers you wish to integrate into your
       <version>${spring-social-facebook.version}</version>
     </dependency>
 
-### Spring Security Core Module
+### Spring Security Crypto Module
 
-Next, add the Spring Security Core module. This is required for encrypting connection credentials when persisting them to a ConnectionRepository. Version 3.1 or > is required.
+If you're not already using the Spring Security framework, you'll need to add its standalone crypto module. This is required for encrypting credentials when persisting Connection data. If you're already using Spring Security, there is nothing else for you to do as the crypto library is included.
 
     <dependency>
       <groupId>org.springframework.security</groupId>
-      <artifactId>spring-security-core</artifactId>
+      <artifactId>spring-security-crypto</artifactId>
       <version>${spring-security.version}</version>
     </dependency>
 
