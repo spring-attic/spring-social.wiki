@@ -36,7 +36,7 @@ Next, add the provider modules for the providers you wish to integrate into your
       <version>${spring-social-facebook.version}</version>
     </dependency>
 
-### Spring Security Crypto Module
+### Spring Security Crypto Module (Optional)
 
 If you're not already using Spring Security to secure your application, you'll need to add the standalone crypto module. This is required for encrypting credentials when persisting Connection data. If you're already using Spring Security, there is nothing else for you to do as the crypto library comes included.
 
