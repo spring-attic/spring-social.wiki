@@ -96,7 +96,7 @@ Add a ConnectionRepository for managing the *current* user's connections:
 		return usersConnectionRepository().createConnectionRepository(user.getName());
 	}
 
-Add one or more request-scoped beans for *current* user API bindings. Facebook and Twitter are shown here.
+Add one or more request-scoped beans for *current* user API bindings. Facebook is shown here:
 
 	/**
 	 * A request-scoped bean representing the current user's primary Facebook binding.
