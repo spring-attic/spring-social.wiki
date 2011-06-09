@@ -133,7 +133,8 @@ Add controllers for connecting to providers and signing in using provider user a
 	 */
 	@Bean
 	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
-		return new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
+		return new ConnectController(environment.getProperty("application.secureUrl"),
+            connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
 	/**
