@@ -2,7 +2,7 @@ The following steps will get you up and running with Spring Social in your web a
 
 ## 1. Add Spring Social Dependencies
 
-First, add the Spring Social Core and Web Modules to your project:
+First, add the core and web modules to your project:
 
     <dependency>
       <groupId>org.springframework.social</groupId>
@@ -16,7 +16,7 @@ First, add the Spring Social Core and Web Modules to your project:
       <version>${org.springframework.social-version}</version>
     </dependency>
 
-Next, add one or more Spring Social Provider Modules. Choose the service provider modules that you want your application to connect with. (Twitter and Facebook modules are shown here).
+Next, add one or more service providers. Choose the providers you want your application to connect with.  Twitter and Facebook are shown as examples below:
 
     <dependency>
       <groupId>org.springframework.social</groupId>
@@ -30,8 +30,7 @@ Next, add one or more Spring Social Provider Modules. Choose the service provide
       <version>${org.springframework.social.facebook-version}</version>
     </dependency>
 
-### Spring Security Core
-Required for encrypting connection details as they are persisted.
+### Next, add the core Spring Security module. This is required for encrypting connection credentials when persisting them to a ConnectionRepository:
 
     <dependency>
       <groupId>org.springframework.security</groupId>
@@ -39,15 +38,15 @@ Required for encrypting connection details as they are persisted.
       <version>3.1.0.RC2</version>
     </dependency>
 
-### Commons Codec
-Commons Codec is a required dependency when working with OAuth 1-based service providers (such as Twitter, LinkedIn, and TripIt). It is optional for OAuth 2-based providers (Facebook, GitHub, Gowalla).
+### Commons Codec (OAuth 1 only)
+
+If you will be working with OAuth1 providers, such as Twitter, LinkedIn, and TripIt, add Commons Codec:
 
     <dependency>
       <groupId>commons-codec</groupId>
       <artifactId>commons-codec</artifactId>
       <version>1.5</version>
     </dependency>
-
 
 ## 2. Configure Spring Social Beans
 
