@@ -2,6 +2,8 @@ The following steps will get you up and running with Spring Social in your web a
 
 ## 1. Add Spring Social Dependencies
 
+Before you can use Spring Social, you must add the library and its required dependencies to your project.
+
 ### Core and Web Modules
 
 First, add the core and web modules to your project:
