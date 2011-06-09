@@ -59,7 +59,7 @@ Create a @Configuration class:
 
 	}
 
-Register providers:
+Add a ConnectionFactoryLocator, registering the providers you wish to connect to:
 
 	/**
 	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
@@ -67,17 +67,17 @@ Register providers:
 	@Bean
 	public ConnectionFactoryLocator connectionFactoryLocator() {
 		ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
-		registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
-                environment.getProperty("twitter.consumerSecret")));
 		registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
                 environment.getProperty("facebook.appSecret")));
 		return registry;
+		registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
+                environment.getProperty("twitter.consumerSecret")));
 	}
 
 	@Inject
 	private Environment environment;
 	
-Add ConnectionRepository configuration:
+Add a UsersConnectionRepository for persisting Connection data for all users:
 
 	/**
 	 * The shared store for users' connection information.
@@ -93,6 +93,8 @@ Add ConnectionRepository configuration:
 	@Inject
 	private TextEncryptor textEncryptor;
 
+Add a ConnectionRepository for managing the *current* user's connections:
+
 	/**
 	 * A request-scoped bean that provides access to the current user's connections.
 	 */
@@ -102,7 +104,7 @@ Add ConnectionRepository configuration:
 		return usersConnectionRepository().createConnectionRepository(user.getName());
 	}
 
-Add request-scoped beans for user API bindings:
+Add one or more request-scoped beans for user API bindings. Facebook and Twitter are shown here.
 
 	/**
 	 * A request-scoped bean representing the current user's primary Facebook binding.
@@ -116,6 +118,7 @@ Add request-scoped beans for user API bindings:
 
 	/**
 	 * A proxy to a request-scoped bean representing the current user's primary Twitter binding.
+	 */
 	@Bean
 	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 	public Twitter twitter() {
@@ -123,7 +126,7 @@ Add request-scoped beans for user API bindings:
 		return connection != null ? connection.getApi() : new TwitterTemplate();
 	}
 
-Add ConnectController and ProviderSignInController:
+Add controllers for connecting to providers and signing in using provider user accounts:
 
 	/**
 	 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
