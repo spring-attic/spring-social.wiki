@@ -59,7 +59,7 @@ Create a @Configuration class:
 
 	}
 
-Configure a ConnectionFactoryLocator:
+Add a ConnectionFactoryLocator:
 
 		@Inject
 		private Environment environment;
@@ -77,7 +77,7 @@ Configure a ConnectionFactoryLocator:
 			return registry;
 		}
 
-Configure a UsersConnectionRepository:
+Add a UsersConnectionRepository:
 
 		@Inject
 		private DataSource dataSource;
@@ -93,7 +93,7 @@ Configure a UsersConnectionRepository:
 			return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
 		}
 
-Configure request-scoped beans for user API bindings:
+Add request-scoped beans for user API bindings:
 
 		/**
 		 * A request-scoped bean that provides access to the current user's connections.
@@ -123,7 +123,7 @@ Configure request-scoped beans for user API bindings:
 			return connection != null ? connection.getApi() : new TwitterTemplate();
 		}
 
-Configure ConnectController:
+Add ConnectController:
 
 		/**
 		 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
@@ -134,7 +134,7 @@ Configure ConnectController:
 			return controller;
 		}
 
-Configure ProviderSignInController:
+Add ProviderSignInController:
 
 		/**
 		 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
