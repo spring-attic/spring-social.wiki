@@ -77,7 +77,7 @@ Add a ConnectionFactoryLocator:
 	@Inject
 	private Environment environment;
 	
-Add a UsersConnectionRepository:
+Add ConnectionRepository:
 
 	/**
 	 * The shared store for users' connection information.
@@ -92,8 +92,6 @@ Add a UsersConnectionRepository:
 	
 	@Inject
 	private TextEncryptor textEncryptor;
-	
-Add request-scoped beans for user API bindings:
 
 	/**
 	 * A request-scoped bean that provides access to the current user's connections.
@@ -103,6 +101,8 @@ Add request-scoped beans for user API bindings:
 	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
 		return usersConnectionRepository().createConnectionRepository(user.getName());
 	}
+
+Add request-scoped beans for user API bindings:
 
 	/**
 	 * A request-scoped bean representing the current user's primary Facebook binding.
