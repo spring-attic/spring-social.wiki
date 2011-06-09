@@ -22,14 +22,8 @@ First, add the core and web modules to your project:
 
 ### Provider Modules
 
-Next, add the provider modules for the providers you wish to integrate into your application. Twitter and Facebook are shown as examples below:
+Next, add the provider modules for the providers you wish to integrate into your application. Facebook is shown as an example below:
 
-    <dependency>
-      <groupId>org.springframework.social</groupId>
-      <artifactId>spring-social-twitter</artifactId>
-      <version>${spring-social-twitter.version}</version>
-    </dependency>
-    
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-facebook</artifactId>
@@ -70,8 +64,6 @@ Add a ConnectionFactoryLocator, registering the providers you wish to connect to
 		registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
                 environment.getProperty("facebook.appSecret")));
 		return registry;
-		registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
-                environment.getProperty("twitter.consumerSecret")));
 	}
 
 	@Inject
@@ -114,16 +106,6 @@ Add one or more request-scoped beans for *current* user API bindings. Facebook a
 	public Facebook facebook() {
 		Connection<Facebook> connection = connectionRepository().findPrimaryConnectionToApi(Facebook.class);
 		return connection != null ? connection.getApi() : null;
-	}
-
-	/**
-	 * A proxy to a request-scoped bean representing the current user's primary Twitter binding.
-	 */
-	@Bean
-	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
-	public Twitter twitter() {
-		Connection<Twitter> connection = connectionRepository().findPrimaryConnectionToApi(Twitter.class);
-		return connection != null ? connection.getApi() : new TwitterTemplate();
 	}
 
 Add controllers for connecting to providers and signing in using provider user accounts:
