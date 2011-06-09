@@ -46,7 +46,8 @@ If you're not already using Spring Security to secure your application, you'll n
       <version>${spring-security.version}</version>
     </dependency>
 
-## 2. Configure Spring Social Beans
+
+## 2. Configure Spring Social
 
 ### ConnectController
 
