@@ -49,37 +49,17 @@ If you're not already using Spring Security to secure your application, you'll n
 
 ## 2. Configure Spring Social
 
-	import javax.inject.Inject;
-	import javax.inject.Provider;
-	import javax.sql.DataSource;
-
-	import org.springframework.context.annotation.Bean;
-	import org.springframework.context.annotation.Configuration;
-	import org.springframework.context.annotation.Scope;
-	import org.springframework.context.annotation.ScopedProxyMode;
-	import org.springframework.core.env.Environment;
-	import org.springframework.security.crypto.encrypt.TextEncryptor;
-	import org.springframework.social.connect.Connection;
-	import org.springframework.social.connect.ConnectionFactory;
-	import org.springframework.social.connect.ConnectionFactoryLocator;
-	import org.springframework.social.connect.ConnectionRepository;
-	import org.springframework.social.connect.UsersConnectionRepository;
-	import org.springframework.social.connect.jdbc.JdbcUsersConnectionRepository;
-	import org.springframework.social.connect.signin.web.ProviderSignInController;
-	import org.springframework.social.connect.support.ConnectionFactoryRegistry;
-	import org.springframework.social.connect.web.ConnectController;
-	import org.springframework.social.facebook.api.Facebook;
-	import org.springframework.social.facebook.connect.FacebookConnectionFactory;
-	import org.springframework.social.linkedin.connect.LinkedInConnectionFactory;
-	import org.springframework.social.twitter.api.Twitter;
-	import org.springframework.social.twitter.api.impl.TwitterTemplate;
-	import org.springframework.social.twitter.connect.TwitterConnectionFactory;
+Create a @Configuration class:
 
 	/**
 	 * Spring Social Configuration.
 	 */
 	@Configuration
 	public class SocialConfig {
+
+	}
+
+Configure a ConnectionFactoryLocator:
 
 		@Inject
 		private Environment environment;
@@ -97,6 +77,8 @@ If you're not already using Spring Security to secure your application, you'll n
 			return registry;
 		}
 
+Configure a UsersConnectionRepository:
+
 		@Inject
 		private DataSource dataSource;
 	
@@ -110,6 +92,8 @@ If you're not already using Spring Security to secure your application, you'll n
 		public UsersConnectionRepository usersConnectionRepository() {
 			return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
 		}
+
+Configure request-scoped beans for user API bindings:
 
 		/**
 		 * A request-scoped bean that provides access to the current user's connections.
@@ -139,6 +123,8 @@ If you're not already using Spring Security to secure your application, you'll n
 			return connection != null ? connection.getApi() : new TwitterTemplate();
 		}
 
+Configure ConnectController:
+
 		/**
 		 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
 		 */
@@ -147,6 +133,8 @@ If you're not already using Spring Security to secure your application, you'll n
 			ConnectController controller = new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
 			return controller;
 		}
+
+Configure ProviderSignInController:
 
 		/**
 		 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
