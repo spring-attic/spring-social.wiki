@@ -137,27 +137,6 @@ Add controllers for connecting to providers and signing in using provider user a
             connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
-	/**
-	 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
-	 */
-	@Bean
-	public ProviderSignInController providerSignInController(
-            Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider,
-            Provider<ConnectionRepository> connectionRepositoryProvider,
-            MyUserService userService) {
-		return new ProviderSignInController(getSecureUrl(),
-                connectionFactoryLocatorProvider,
-                usersConnectionRepository(),
-                connectionRepositoryProvider,
-                new MySignInAdapter(userService)));
-	}
-	
-	// internal helpers
-	
-	private String getSecureUrl() {
-		return environment.getProperty("application.secureUrl");
-	}
-
 ## 3. Create Provider Connection Views 
 
 TODO (e.g., connect/twitterConnect.jsp and connect/twitterConnected.jsp)
@@ -169,12 +148,3 @@ TODO
 ## 5. Enjoy using Spring Social!
 
 Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html) for more details on using Spring Social.
-
-
-
-
-
-
-
-
-
