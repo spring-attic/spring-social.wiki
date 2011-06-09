@@ -53,7 +53,7 @@ Create a @Configuration class:
 
 	}
 
-Add a ConnectionFactoryLocator, registering the providers you wish to connect to:
+Add a ConnectionFactoryLocator that has registered the providers your app connects to:
 
 	/**
 	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
