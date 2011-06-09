@@ -2,7 +2,7 @@ The following steps will get you up and running with Spring Social in your web a
 
 ## 1. Add Spring Social Dependencies
 
-### Spring Social Core and Web Modules
+### First, add the Spring Social Core and Web Modules to your project:
 
     <dependency>
       <groupId>org.springframework.social</groupId>
@@ -16,8 +16,7 @@ The following steps will get you up and running with Spring Social in your web a
       <version>${org.springframework.social-version}</version>
     </dependency>
 
-### Spring Social Provider Modules
-Choose the service provider modules that you want your application to connect with. (The Twitter and Facebook modules are shown here).
+### Next, add one or more Spring Social Provider Modules. Choose the service provider modules that you want your application to connect with. (Twitter and Facebook modules are shown here).
 
     <dependency>
       <groupId>org.springframework.social</groupId>
