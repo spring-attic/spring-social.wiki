@@ -59,7 +59,7 @@ Create a @Configuration class:
 
 	}
 
-Add a ConnectionFactoryLocator:
+Register providers:
 
 	/**
 	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
@@ -77,7 +77,7 @@ Add a ConnectionFactoryLocator:
 	@Inject
 	private Environment environment;
 	
-Add ConnectionRepository:
+Add ConnectionRepository configuration:
 
 	/**
 	 * The shared store for users' connection information.
