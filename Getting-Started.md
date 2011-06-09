@@ -137,10 +137,15 @@ Add ConnectController and ProviderSignInController:
 	 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
 	 */
 	@Bean
-	public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider,
+	public ProviderSignInController providerSignInController(
+            Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider,
+            Provider<ConnectionRepository> connectionRepositoryProvider,
             MyUserService userService) {
-		return new ProviderSignInController(getSecureUrl(), connectionFactoryLocatorProvider, usersConnectionRepository(), connectionRepositoryProvider,
-            new MySignInAdapter(userService)));
+		return new ProviderSignInController(getSecureUrl(),
+                connectionFactoryLocatorProvider,
+                usersConnectionRepository(),
+                connectionRepositoryProvider,
+                new MySignInAdapter(userService)));
 	}
 	
 	// internal helpers
