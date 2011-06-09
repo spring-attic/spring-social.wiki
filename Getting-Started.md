@@ -38,7 +38,7 @@ Next, add the provider modules for the providers you wish to integrate into your
 
 ### Spring Security Crypto Module (Optional)
 
-If you're not already using Spring Security to secure your application, you'll need to add the standalone crypto module. This is required for encrypting credentials when persisting Connection data. If you're already using Spring Security, there is nothing else for you to do as the crypto library comes included.
+If you're not already using Spring Security to secure your application, you'll need to add the standalone crypto module. This is required for encrypting credentials when persisting Connection data. If you're already using Spring Security, there nothing for you to do because the crypto library comes included.
 
     <dependency>
       <groupId>org.springframework.security</groupId>
