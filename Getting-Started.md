@@ -2,6 +2,8 @@ The following steps will get you up and running with Spring Social in your web a
 
 ## 1. Add Spring Social Dependencies
 
+### Core and Web
+
 First, add the core and web modules to your project:
 
     <dependency>
@@ -16,6 +18,8 @@ First, add the core and web modules to your project:
       <version>${org.springframework.social-version}</version>
     </dependency>
 
+### Providers
+
 Next, add one or more service providers. Choose the providers you want your application to connect with.  Twitter and Facebook are shown as examples below:
 
     <dependency>
@@ -29,6 +33,8 @@ Next, add one or more service providers. Choose the providers you want your appl
       <artifactId>spring-social-facebook</artifactId>
       <version>${org.springframework.social.facebook-version}</version>
     </dependency>
+
+### Spring Security Core
 
 Next, add the Spring Security Core module. This is required for encrypting connection credentials when persisting them to a ConnectionRepository. Version 3.1 or > is required.
 
