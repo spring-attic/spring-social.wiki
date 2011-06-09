@@ -20,7 +20,7 @@ First, add the core and web modules to your project:
 
 ### Provider Modules
 
-Next, add the provider modules for the providers you wish your application to connect with. Twitter and Facebook are shown as examples below:
+Next, add the provider modules for the providers you wish to integrate into your application. Twitter and Facebook are shown as examples below:
 
     <dependency>
       <groupId>org.springframework.social</groupId>
