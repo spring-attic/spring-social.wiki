@@ -82,12 +82,6 @@ If you're not already using Spring Security to secure your application, you'll n
 	public class SocialConfig {
 
 		@Inject
-		private DataSource dataSource;
-	
-		@Inject
-		private TextEncryptor textEncryptor;
-
-		@Inject
 		private Environment environment;
 	
 		/**
@@ -102,6 +96,12 @@ If you're not already using Spring Security to secure your application, you'll n
                     environment.getProperty("facebook.appSecret")));
 			return registry;
 		}
+
+		@Inject
+		private DataSource dataSource;
+	
+		@Inject
+		private TextEncryptor textEncryptor;
 	
 		/**
 		 * The shared store for users' connection information.
