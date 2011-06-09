@@ -11,13 +11,13 @@ First, add the core and web modules to your project:
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-core</artifactId>
-      <version>${org.springframework.social-version}</version>
+      <version>${spring-social.version}</version>
     </dependency>
     
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-web</artifactId>
-      <version>${org.springframework.social-version}</version>
+      <version>${spring-social.version}</version>
     </dependency>
 
 ### Provider Modules
@@ -27,13 +27,13 @@ Next, add the provider modules for the providers you wish to integrate into your
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-twitter</artifactId>
-      <version>${org.springframework.social.twitter-version}</version>
+      <version>${spring-social-twitter.version}</version>
     </dependency>
     
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-facebook</artifactId>
-      <version>${org.springframework.social.facebook-version}</version>
+      <version>${spring-social-facebook.version}</version>
     </dependency>
 
 ### Spring Security Core Module
@@ -43,7 +43,7 @@ Next, add the Spring Security Core module. This is required for encrypting conne
     <dependency>
       <groupId>org.springframework.security</groupId>
       <artifactId>spring-security-core</artifactId>
-      <version>3.1.0.RC2</version>
+      <version>${spring-security.version}</version>
     </dependency>
 
 ### Apache Commons Codec Module (OAuth 1 only)
@@ -53,7 +53,7 @@ If you will be working with OAuth1 providers, such as Twitter, LinkedIn, and Tri
     <dependency>
       <groupId>commons-codec</groupId>
       <artifactId>commons-codec</artifactId>
-      <version>1.5</version>
+      <version>${commons-code.version}</version>
     </dependency>
 
 ## 2. Configure Spring Social Beans
