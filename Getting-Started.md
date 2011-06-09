@@ -61,9 +61,6 @@ Create a @Configuration class:
 
 Add a ConnectionFactoryLocator:
 
-	@Inject
-	private Environment environment;
-	
 	/**
 	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
 	 */
@@ -77,14 +74,11 @@ Add a ConnectionFactoryLocator:
 		return registry;
 	}
 
+	@Inject
+	private Environment environment;
+	
 Add a UsersConnectionRepository:
 
-	@Inject
-	private DataSource dataSource;
-	
-	@Inject
-	private TextEncryptor textEncryptor;
-	
 	/**
 	 * The shared store for users' connection information.
 	 */
@@ -93,6 +87,12 @@ Add a UsersConnectionRepository:
 		return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
 	}
 
+	@Inject
+	private DataSource dataSource;
+	
+	@Inject
+	private TextEncryptor textEncryptor;
+	
 Add request-scoped beans for user API bindings:
 
 	/**
@@ -123,7 +123,7 @@ Add request-scoped beans for user API bindings:
 		return connection != null ? connection.getApi() : new TwitterTemplate();
 	}
 
-Add ConnectController:
+Add ConnectController and ProviderSignInController:
 
 	/**
 	 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
@@ -133,14 +133,12 @@ Add ConnectController:
 		return new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
-Add ProviderSignInController:
-
 	/**
 	 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
 	 */
 	@Bean
-	public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider, AccountRepository myAccountDao) {
-		return new ProviderSignInController(getSecureUrl(), connectionFactoryLocatorProvider, usersConnectionRepository(), connectionRepositoryProvider, new MyAccountSignInService(myAccountDao));
+	public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider) {
+		return new ProviderSignInController(getSecureUrl(), connectionFactoryLocatorProvider, usersConnectionRepository(), connectionRepositoryProvider, new MySignInAdapter()));
 	}
 	
 	// internal helpers
