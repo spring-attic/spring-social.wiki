@@ -22,13 +22,13 @@ Choose the service provider modules that you want your application to connect wi
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-twitter</artifactId>
-      <version>${org.springframework.social-twitter-version}</version>
+      <version>${org.springframework.social.twitter-version}</version>
     </dependency>
     
     <dependency>
       <groupId>org.springframework.social</groupId>
       <artifactId>spring-social-facebook</artifactId>
-      <version>${org.springframework.social-facebook-version}</version>
+      <version>${org.springframework.social.facebook-version}</version>
     </dependency>
 
 ### Spring Security Core
