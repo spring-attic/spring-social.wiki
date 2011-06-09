@@ -77,7 +77,6 @@ If you're not already using Spring Security to secure your application, you'll n
 
 	/**
 	 * Spring Social Configuration.
-	 * @author Keith Donald
 	 */
 	@Configuration
 	public class SocialConfig {
