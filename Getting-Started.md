@@ -100,9 +100,9 @@ If you're not already using Spring Security to secure your application, you'll n
 		public ConnectionFactoryLocator connectionFactoryLocator() {
 			ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
 			registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
-        environment.getProperty("twitter.consumerSecret")));
+                        environment.getProperty("twitter.consumerSecret")));
 			registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
-        environment.getProperty("facebook.appSecret")));
+                        environment.getProperty("facebook.appSecret")));
 			return registry;
 		}
 	
