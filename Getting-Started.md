@@ -61,97 +61,92 @@ Create a @Configuration class:
 
 Add a ConnectionFactoryLocator:
 
-		@Inject
-		private Environment environment;
+	@Inject
+	private Environment environment;
 	
-		/**
-		 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
-		 */
-		@Bean
-		public ConnectionFactoryLocator connectionFactoryLocator() {
-			ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
-			registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
-                    environment.getProperty("twitter.consumerSecret")));
-			registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
-                    environment.getProperty("facebook.appSecret")));
-			return registry;
-		}
+	/**
+	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
+	 */
+	@Bean
+	public ConnectionFactoryLocator connectionFactoryLocator() {
+		ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
+		registry.addConnectionFactory(new TwitterConnectionFactory(environment.getProperty("twitter.consumerKey"),
+                environment.getProperty("twitter.consumerSecret")));
+		registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
+                environment.getProperty("facebook.appSecret")));
+		return registry;
+	}
 
 Add a UsersConnectionRepository:
 
-		@Inject
-		private DataSource dataSource;
+	@Inject
+	private DataSource dataSource;
 	
-		@Inject
-		private TextEncryptor textEncryptor;
+	@Inject
+	private TextEncryptor textEncryptor;
 	
-		/**
-		 * The shared store for users' connection information.
-		 */
-		@Bean
-		public UsersConnectionRepository usersConnectionRepository() {
-			return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
-		}
+	/**
+	 * The shared store for users' connection information.
+	 */
+	@Bean
+	public UsersConnectionRepository usersConnectionRepository() {
+		return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
+	}
 
 Add request-scoped beans for user API bindings:
 
-		/**
-		 * A request-scoped bean that provides access to the current user's connections.
-		 */
-		@Bean
-		@Scope(value="request")
-		public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
-			return usersConnectionRepository().createConnectionRepository(user.getName());
-		}
+	/**
+	 * A request-scoped bean that provides access to the current user's connections.
+	 */
+	@Bean
+	@Scope(value="request")
+	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
+		return usersConnectionRepository().createConnectionRepository(user.getName());
+	}
 
-		/**
-		 * A request-scoped bean representing the current user's primary Facebook binding.
-		 */
-		@Bean
-		@Scope(value="request")	
-		public Facebook facebook() {
-			Connection<Facebook> connection = connectionRepository().findPrimaryConnectionToApi(Facebook.class);
-			return connection != null ? connection.getApi() : null;
-		}
+	/**
+	 * A request-scoped bean representing the current user's primary Facebook binding.
+	 */
+	@Bean
+	@Scope(value="request")	
+	public Facebook facebook() {
+		Connection<Facebook> connection = connectionRepository().findPrimaryConnectionToApi(Facebook.class);
+		return connection != null ? connection.getApi() : null;
+	}
 
-		/**
-		 * A proxy to a request-scoped bean representing the current user's primary Twitter binding.
-		@Bean
-		@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
-		public Twitter twitter() {
-			Connection<Twitter> connection = connectionRepository().findPrimaryConnectionToApi(Twitter.class);
-			return connection != null ? connection.getApi() : new TwitterTemplate();
-		}
+	/**
+	 * A proxy to a request-scoped bean representing the current user's primary Twitter binding.
+	@Bean
+	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
+	public Twitter twitter() {
+		Connection<Twitter> connection = connectionRepository().findPrimaryConnectionToApi(Twitter.class);
+		return connection != null ? connection.getApi() : new TwitterTemplate();
+	}
 
 Add ConnectController:
 
-		/**
-		 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
-		 */
-		@Bean
-		public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvidere) {
-			ConnectController controller = new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
-			return controller;
-		}
+	/**
+	 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
+	 */
+	@Bean
+	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
+		return new ConnectController(getSecureUrl(), connectionFactoryLocator(), connectionRepositoryProvider);
+	}
 
 Add ProviderSignInController:
 
-		/**
-		 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
-		 */
-		@Bean
-		public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider,
-				AccountRepository myAccountDao) {
-			return new ProviderSignInController(getSecureUrl(), connectionFactoryLocatorProvider, usersConnectionRepository(), connectionRepositoryProvider,
-					new MyAccountSignInService(myAccountDao));
-		}
+	/**
+	 * The Spring MVC Controller that coordinates "sign-in with {provider}" attempts.
+	 */
+	@Bean
+	public ProviderSignInController providerSignInController(Provider<ConnectionFactoryLocator> connectionFactoryLocatorProvider, Provider<ConnectionRepository> connectionRepositoryProvider, AccountRepository myAccountDao) {
+		return new ProviderSignInController(getSecureUrl(), connectionFactoryLocatorProvider, usersConnectionRepository(), connectionRepositoryProvider, new MyAccountSignInService(myAccountDao));
+	}
 	
-		// internal helpers
+	// internal helpers
 	
-		private String getSecureUrl() {
-			return environment.getProperty("application.secureUrl");
-		}
-	
+	private String getSecureUrl() {
+		return environment.getProperty("application.secureUrl");
 	}
 
 ## 3. Create Provider Connection Views 
