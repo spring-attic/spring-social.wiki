@@ -165,4 +165,4 @@ Finally, @Inject references to provider APIs into objects that need them. An exa
 
 ## 5. Enjoy using Spring Social!
 
-Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html) and [samples](http://github.com/SpringSource/spring-social-samples) for more details on using Spring Social.
+Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html) and [samples](http://github.com/SpringSource/spring-social-samples) for more information on using Spring Social.
