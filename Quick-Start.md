@@ -142,6 +142,8 @@ Create a "connected" view that allows existing connections to be updated. A samp
 
 ## 4. Invoke APIs
 
+Finally, @Inject references to provider APIs into objects that need them. An example @Controller that gets the current user's facebook friends is shown:
+
 	@Controller
 	public class ExampleFacebookController {
 
