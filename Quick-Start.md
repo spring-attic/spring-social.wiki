@@ -144,7 +144,7 @@ Create a "connected" view that allows existing connections to be updated. A samp
 		<input type="hidden" name="_method" value="DELETE" />
 	</form>
 
-## 4. Consume Provider APIs
+## 4. Invoke APIs
 
 	@Controller
 	public class ExampleFacebookController {
