@@ -179,7 +179,7 @@ public class ExampleFacebookController {
     public String friends(Model model) {
         List<Friend> friends = facebook.friendOperations().getFriends();
         model.addAttribute("friends", friends);
-       return "/facebook/friends";
+        return "/facebook/friends";
     }
 	
 }
