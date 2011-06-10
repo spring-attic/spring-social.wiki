@@ -44,68 +44,77 @@ If you're not already using Spring Security to secure your application, you'll n
 ## 2. Configure Spring Social
 
 Create a @Configuration class:
+```java
+/**
+ * Spring Social Configuration.
+ */
+@Configuration
+public class SocialConfig {
 
-	/**
-	 * Spring Social Configuration.
-	 */
-	@Configuration
-	public class SocialConfig {
-
-	}
+}
+```
 
 Add a ConnectionFactoryLocator that has registered the providers your app connects to:
 
-	/**
-	 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
-	 */
-	@Bean
-	public ConnectionFactoryLocator connectionFactoryLocator() {
-		ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
-		registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
-                environment.getProperty("facebook.appSecret")));
-		return registry;
-	}
+```java
+/**
+* When a new provider is added to the app, register its {@link ConnectionFactory} here.
+*/
+@Bean
+public ConnectionFactoryLocator connectionFactoryLocator() {
+    ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
+    registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.appId"),
+        environment.getProperty("facebook.appSecret")));
+    return registry;
+}
 
-	@Inject
-	private Environment environment;
+@Inject
+private Environment environment;
+```
 	
 Add a UsersConnectionRepository for persisting Connection data for all users:
 
-	/**
-	 * The data store for connections across all users.
-	 */
-	@Bean
-	public UsersConnectionRepository usersConnectionRepository() {
-		return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
-	}
+```java
+/**
+ * The data store for connections across all users.
+ */
+@Bean
+public UsersConnectionRepository usersConnectionRepository() {
+    return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), textEncryptor);
+}
 
-	@Inject
-	private DataSource dataSource;
+@Inject
+private DataSource dataSource;
 	
-	@Inject
-	private TextEncryptor textEncryptor;
+@Inject
+private TextEncryptor textEncryptor;
+```
 
 Add a ConnectionRepository for managing the *current* user's connections:
 
-	/**
-	 * A request-scoped bean that provides access to the current user's connections.
-	 */
-	@Bean
-	@Scope(value="request")
-	public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
-		return usersConnectionRepository().createConnectionRepository(user.getName());
-	}
+```java
+/**
+ * A request-scoped bean that provides access to the current user's connections.
+ */
+@Bean
+@Scope(value="request")
+public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
+    return usersConnectionRepository().createConnectionRepository(user.getName());
+}
+```
 
 Add one or more request-scoped beans for *current* user API bindings. Facebook is shown here:
 
-	/**
-	 * A proxy to a request-scoped bean representing the current user's primary Facebook account.
-	 */
-	@Bean
-	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
-	public Facebook facebook() {
-		return connectionRepository().findPrimaryConnectionToApi(Facebook.class).getApi();
-	}
+```java
+/**
+* A proxy to a request-scoped bean representing the current user's primary Facebook account.
+*/
+@Bean
+@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
+public Facebook facebook() {
+    return connectionRepository().findPrimaryConnectionToApi(Facebook.class).getApi();
+}
+```
 
 Add ConnectController that allows users to connect to providers:
 
@@ -115,8 +124,8 @@ Add ConnectController that allows users to connect to providers:
  */
 @Bean
 public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
-	return new ConnectController(environment.getProperty("application.secureUrl"),
-		connectionFactoryLocator(), connectionRepositoryProvider);
+    return new ConnectController(environment.getProperty("application.secureUrl"),
+        connectionFactoryLocator(), connectionRepositoryProvider);
 }
 ```
 
