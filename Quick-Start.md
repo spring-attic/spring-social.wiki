@@ -1,4 +1,4 @@
-The following steps will get you up and running with Spring Social in your web application. It assumes that you're familiar with Spring MVC and Spring Java Configuration. It also assumes that you will be adding Spring Social to an existing Spring MVC 3.1 application.
+The following steps will get you up and running with Spring Social in your web application. It assumes that you're familiar with Spring Dependency Injection concepts, Spring MVC, and Spring Java Configuration. It also assumes that you will be adding Spring Social to a Spring 3.1 application.
 
 ## 1. Add Spring Social Dependencies
 
