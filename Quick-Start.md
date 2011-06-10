@@ -8,38 +8,43 @@ Before you can use Spring Social, you must add the library and its required depe
 
 First, add the core and web modules to your project:
 
-    <dependency>
-      <groupId>org.springframework.social</groupId>
-      <artifactId>spring-social-core</artifactId>
-      <version>${spring-social.version}</version>
-    </dependency>
-    
-    <dependency>
-      <groupId>org.springframework.social</groupId>
-      <artifactId>spring-social-web</artifactId>
-      <version>${spring-social.version}</version>
-    </dependency>
+```xml
+<dependency>
+    <groupId>org.springframework.social</groupId>
+    <artifactId>spring-social-core</artifactId>
+    <version>${spring-social.version}</version>
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.social</groupId>
+    <artifactId>spring-social-web</artifactId>
+    <version>${spring-social.version}</version>
+</dependency>
+```
 
 ### Provider Modules
 
 Next, add the provider modules for the providers you wish to integrate into your application. Facebook is shown as an example below:
 
-    <dependency>
-      <groupId>org.springframework.social</groupId>
-      <artifactId>spring-social-facebook</artifactId>
-      <version>${spring-social-facebook.version}</version>
-    </dependency>
+```xml
+<dependency>
+    <groupId>org.springframework.social</groupId>
+    <artifactId>spring-social-facebook</artifactId>
+    <version>${spring-social-facebook.version}</version>
+</dependency>
+```
 
 ### Spring Security Crypto Module (Optional)
 
 If you're not already using Spring Security to secure your application, you'll need to add the standalone crypto module. This is required for encrypting credentials when persisting Connection data. If you're already using Spring Security, there nothing for you to do because the crypto library comes included.
 
-    <dependency>
-      <groupId>org.springframework.security</groupId>
-      <artifactId>spring-security-crypto</artifactId>
-      <version>${spring-security.version}</version>
-    </dependency>
-
+```xml
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-crypto</artifactId>
+    <version>${spring-security.version}</version>
+</dependency>
+```
 
 ## 2. Configure Spring Social
 
@@ -133,46 +138,52 @@ public ConnectController connectController(Provider<ConnectionRepository> connec
 
 Create a "connect" view that allows an initial connection to be established with a provider. A sample Facebook Connect view is shown, defined in /WEB-INF/views/connect/facebookConnect.jsp:
 
-	<%@ page session="false" %>
-	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+```html
+<%@ page session="false" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-	<form action="<c:url value="/connect/facebook" />" method="POST">
-		<input type="hidden" name="scope" value="email,publish_stream,offline_access" />
-		<button type="submit">Connect</button>
-	</form>
+<form action="<c:url value="/connect/facebook" />" method="POST">
+    <input type="hidden" name="scope" value="email,publish_stream,offline_access" />
+    <button type="submit">Connect</button>
+</form>
+```
 
 Create a "connected" view that allows existing connections to be updated. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
 
-	<%@ page session="false" %>
-	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+```html
+<%@ page session="false" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-	<form id="disconnect" action="<c:url value="/connect/facebook" />" method="post">
-		<button type="submit">Disconnect</button>	
-		<input type="hidden" name="_method" value="DELETE" />
-	</form>
+<form id="disconnect" action="<c:url value="/connect/facebook" />" method="post">
+    <button type="submit">Disconnect</button>	
+    <input type="hidden" name="_method" value="DELETE" />
+</form>
+```
 
 ## 4. Invoke APIs
 
 Finally, @Inject references to provider APIs into the objects that need them. An example @Controller that retrieves the current user's facebook friends is shown below:
 
-	@Controller
-	public class ExampleFacebookController {
+```java
+@Controller
+public class ExampleFacebookController {
 
-		private final Facebook facebook;
+    private final Facebook facebook;
 
-		@Inject
-		public ExampleFacebookController(Facebook facebook) {
-			this.facebook = facebook;
-		}
+    @Inject
+    public ExampleFacebookController(Facebook facebook) {
+        this.facebook = facebook;
+    }
 	
-		@RequestMapping(value="/facebook/friends", method=RequestMethod.GET)
-		public String friends(Model model) {
-			List<Friend> friends = facebook.friendOperations().getFriends();
-			model.addAttribute("friends", friends);
-			return "/facebook/friends";
-		}
+    @RequestMapping(value="/facebook/friends", method=RequestMethod.GET)
+    public String friends(Model model) {
+        List<Friend> friends = facebook.friendOperations().getFriends();
+        model.addAttribute("friends", friends);
+       return "/facebook/friends";
+    }
 	
-	}
+}
+```
 
 ## 5. Enjoy using Spring Social!
 
