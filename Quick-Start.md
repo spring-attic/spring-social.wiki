@@ -114,7 +114,7 @@ Add ConnectController that allows users to connect to providers:
 	 */
 	@Bean
 	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
-		return new ConnectController(environment.getRequiredProperty("application.secureUrl"),
+		return new ConnectController(environment.getProperty("application.secureUrl"),
             connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
