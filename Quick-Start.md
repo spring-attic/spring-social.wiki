@@ -72,7 +72,7 @@ Add a ConnectionFactoryLocator that has registered the providers your app connec
 Add a UsersConnectionRepository for persisting Connection data for all users:
 
 	/**
-	 * The shared store for users' connection information.
+	 * The data store for connections; stores connection data across all users.
 	 */
 	@Bean
 	public UsersConnectionRepository usersConnectionRepository() {
