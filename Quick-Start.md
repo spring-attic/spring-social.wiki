@@ -99,7 +99,7 @@ Add a ConnectionRepository for managing the *current* user's connections:
 Add one or more request-scoped beans for *current* user API bindings. Facebook is shown here:
 
 	/**
-	 * A proxy to a request-scoped bean representing the current user's primary Facebook binding.
+	 * A proxy to a request-scoped bean representing the current user's primary Facebook account.
 	 */
 	@Bean
 	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
