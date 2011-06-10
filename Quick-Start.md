@@ -117,7 +117,7 @@ Add one or more request-scoped beans for *current* user API bindings. Facebook i
 @Bean
 @Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 public Facebook facebook() {
-    return connectionRepository().findPrimaryConnectionToApi(Facebook.class).getApi();
+    return connectionRepository().findPrimaryConnection(Facebook.class).getApi();
 }
 ```
 
