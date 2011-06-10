@@ -110,7 +110,7 @@ Add one or more request-scoped beans for *current* user API bindings. Facebook i
 Add ConnectController that allows users to connect to providers:
 
 	/**
-	 * The Spring MVC Controller that coordinates connections to providers on behalf of users.
+	 * The Spring MVC Controller that establishes connections to providers on behalf of users.
 	 */
 	@Bean
 	public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
