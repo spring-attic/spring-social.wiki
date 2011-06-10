@@ -120,9 +120,7 @@ Add ConnectController that allows users to connect to providers:
 
 ## 3. Create Connect Views 
 
-Create a "connect" view that allows an initial connection to be established with a provider. A sample Facebook Connect view is shown below:
-
-/WEB-INF/views/connect/facebookConnect.jsp:
+Create a "connect" view that allows an initial connection to be established with a provider. A sample Facebook Connect view is shown, defined in /WEB-INF/views/connect/facebookConnect.jsp:
 
 	<%@ page session="false" %>
 	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
@@ -132,9 +130,7 @@ Create a "connect" view that allows an initial connection to be established with
 		<button type="submit">Connect</button>
 	</form>
 
-Create a "connected" view that allows existing connections to be updated. A sample Facebook Connected view is shown below:
-
-/WEB-INF/views/connect/facebookConnected.jsp:
+Create a "connected" view that allows existing connections to be updated. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
 
 	<%@ page session="false" %>
 	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
