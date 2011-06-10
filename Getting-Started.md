@@ -102,11 +102,10 @@ Add one or more request-scoped beans for *current* user API bindings. Facebook i
 	 * A request-scoped bean representing the current user's primary Facebook binding.
 	 */
 	@Bean
-	@Scope(value="request")	
+	@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 	public Facebook facebook() {
-		Connection<Facebook> connection = connectionRepository().findPrimaryConnectionToApi(Facebook.class);
-		return connection != null ? connection.getApi() : null;
-	}
+		return connectionRepository().findPrimaryConnectionToApi(Facebook.class).getApi();
+	}}
 
 Add ConnectController that allows users to connect to providers:
 
@@ -119,14 +118,49 @@ Add ConnectController that allows users to connect to providers:
             connectionFactoryLocator(), connectionRepositoryProvider);
 	}
 
-## 3. Create Provider Connection Views 
+## 3. Create Connect Views 
 
-TODO (e.g., connect/twitterConnect.jsp and connect/twitterConnected.jsp)
+/WEB-INF/views/connect/facebookConnect.jsp:
+
+	<%@ page session="false" %>
+	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+	<form action="<c:url value="/connect/facebook" />" method="POST">
+		<input type="hidden" name="scope" value="email,publish_stream,offline_access" />
+		<button type="submit">Connect</button>
+	</form>
+
+/WEB-INF/views/connect/facebookConnected.jsp:
+
+	<%@ page session="false" %>
+	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+	<form id="disconnect" action="<c:url value="/connect/facebook" />" method="post">
+		<button type="submit">Disconnect</button>	
+		<input type="hidden" name="_method" value="DELETE" />
+	</form>
 
 ## 4. Consume Provider APIs
 
-TODO
+	@Controller
+	public class ExampleFacebookController {
 
-## 5. Enjoy using Spring Social!
+		private final Facebook facebook;
+
+		@Inject
+		public ExampleFacebookController(Facebook facebook) {
+			this.facebook = facebook;
+		}
+	
+		@RequestMapping(value="/facebook/friends", method=RequestMethod.GET)
+		public String friends(Model model) {
+			List<Friend> friends = facebook.friendOperations().getFriends();
+			model.addAttribute("friends", friends);
+			return "/facebook/friends";
+		}
+	
+	}
+
+5. Enjoy using Spring Social!
 
 Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html) for more details on using Spring Social.
