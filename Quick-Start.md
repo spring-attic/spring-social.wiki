@@ -150,7 +150,7 @@ public ProviderSignInController providerSignInController() {
 
 ## 3. Create Connect Views 
 
-Create a "connect" view that allows users to establish their first connection to a provider. A sample Facebook Connect view is shown, defined in /WEB-INF/views/connect/facebookConnect.jsp:
+Create a "connect" view that allows users to establish their first connection with a provider. A sample Facebook Connect view is shown, defined in /WEB-INF/views/connect/facebookConnect.jsp:
 
 ```html
 <%@ page session="false" %>
@@ -162,7 +162,7 @@ Create a "connect" view that allows users to establish their first connection to
 </form>
 ```
 
-Create a "connected" view that allows users to manage their existing connections to a provider. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
+Create a "connected" view that allows users to manage their existing connections with a provider. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
 
 ```html
 <%@ page session="false" %>
