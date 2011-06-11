@@ -91,9 +91,6 @@ public UsersConnectionRepository usersConnectionRepository() {
 
 @Inject
 private DataSource dataSource;
-	
-@Inject
-private TextEncryptor textEncryptor;
 ```
 
 Add a ConnectionRepository for managing the *current* user's connections:
