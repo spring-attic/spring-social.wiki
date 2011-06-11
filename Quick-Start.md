@@ -102,7 +102,7 @@ Add a ConnectionRepository for managing the *current* user's connections:
  * A request-scoped bean that provides access to the current user's connections.
  */
 @Bean
-@Scope(value="request")
+@Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)
 public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
     return usersConnectionRepository().createConnectionRepository(user.getName());
 }
@@ -128,9 +128,9 @@ Add ConnectController that allows users to connect to providers:
  * The Spring MVC Controller that establishes connections to providers on behalf of users.
  */
 @Bean
-public ConnectController connectController(Provider<ConnectionRepository> connectionRepositoryProvider) {
+public ConnectController connectController() {
     return new ConnectController(environment.getProperty("application.secureUrl"),
-        connectionFactoryLocator(), connectionRepositoryProvider);
+        connectionFactoryLocator(), connectionRepository());
 }
 ```
 
