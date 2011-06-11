@@ -104,8 +104,9 @@ Add a ConnectionRepository for managing the *current* user's connections:
  */
 @Bean
 @Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)
-public ConnectionRepository connectionRepository(@Value("#{request.userPrincipal}") Principal user) {
-    return usersConnectionRepository().createConnectionRepository(user.getName());
+public ConnectionRepository connectionRepository() {
+    User user = SecurityContext.getCurrentUser();
+    return usersConnectionRepository().createConnectionRepository(user.getId());
 }
 ```
 
