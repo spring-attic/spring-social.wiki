@@ -180,7 +180,7 @@ Finally, @Inject references to provider APIs into the objects that need them. An
 
 ```java
 @Controller
-public class ExampleFacebookController {
+public class ExampleController {
 
     private final Facebook facebook;
 
@@ -189,7 +189,7 @@ public class ExampleFacebookController {
         this.facebook = facebook;
     }
 	
-    @RequestMapping(value="/facebook/friends", method=RequestMethod.GET)
+    @RequestMapping(value="/", method=RequestMethod.GET)
     public String friends(Model model) {
         List<Friend> friends = facebook.friendOperations().getFriends();
         model.addAttribute("friends", friends);
