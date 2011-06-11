@@ -162,7 +162,7 @@ Create a "connect" view that allows users to establish their first connection wi
 </form>
 ```
 
-Create a "connected" view that allows userd to manage their connections to a provider. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
+Create a "connected" view that allows users to manage their connections to a provider. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
 
 ```html
 <%@ page session="false" %>
@@ -174,7 +174,7 @@ Create a "connected" view that allows userd to manage their connections to a pro
 </form>
 ```
 
-Create a "signin" view that allows a user to sign-in with his or her provider account:
+Create a "signin" view that allows users to sign-in with their provider account:
 
 ```html
 <%@ page session="false" %>
