@@ -190,12 +190,12 @@ Finally, @Inject references to provider APIs into the objects that need them. An
 
 ```java
 @Controller
-public class ExampleController {
+public class HomeController {
 
     private final Facebook facebook;
 
     @Inject
-    public ExampleController(Facebook facebook) {
+    public HomeController(Facebook facebook) {
         this.facebook = facebook;
     }
 	
