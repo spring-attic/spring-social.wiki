@@ -66,6 +66,7 @@ Add a ConnectionFactoryLocator that has registered the providers your app connec
 * When a new provider is added to the app, register its {@link ConnectionFactory} here.
 */
 @Bean
+@Scope(value="singleton", proxyMode=ScopedProxyMode.INTERFACES)
 public ConnectionFactoryLocator connectionFactoryLocator() {
     ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
     registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.clientId"),
@@ -131,6 +132,19 @@ Add ConnectController that allows users to connect to providers:
 public ConnectController connectController() {
     return new ConnectController(environment.getProperty("application.secureUrl"),
         connectionFactoryLocator(), connectionRepository());
+}
+```
+
+Add ProviderSignInController that allows users to sign-in using their provider accounts:
+
+```java
+/**
+ * The Spring MVC Controller that allows users to sign-in with their provider accounts.
+ */
+@Bean
+public ProviderSignInController providerSignInController() {
+    return new ProviderSignInController(environment.getProperty("application.secureUrl"),
+        connectionFactoryLocator(), usersConnectionRepository(), connectionRepository());
 }
 ```
 
