@@ -196,7 +196,7 @@ public class ExampleController {
     private final Facebook facebook;
 
     @Inject
-    public ExampleFacebookController(Facebook facebook) {
+    public ExampleController(Facebook facebook) {
         this.facebook = facebook;
     }
 	
