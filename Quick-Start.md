@@ -201,7 +201,7 @@ public class HomeController {
 	
     @RequestMapping(value="/", method=RequestMethod.GET)
     public String friends(Model model) {
-        List<Friend> friends = facebook.friendOperations().getFriends();
+        List<Reference> friends = facebook.friendOperations().getFriends();
         model.addAttribute("friends", friends);
         return "/facebook/friends";
     }
