@@ -213,4 +213,4 @@ public class HomeController {
 
 A executable version of this quickstart is available as a [sample application](http://github.com/SpringSource/spring-social-samples).
 
-Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html), [other samples](http://github.com/SpringSource/spring-social-samples), and [Greenhouse](http://greenhouse.springsource.org) for more information on using Spring Social.
+Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html), [additional samples](http://github.com/SpringSource/spring-social-samples), and [Greenhouse](http://greenhouse.springsource.org) for more information on using Spring Social.
