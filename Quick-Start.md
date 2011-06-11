@@ -174,6 +174,17 @@ Create a "connected" view that allows existing connections to be updated. A samp
 </form>
 ```
 
+Create a "signin" view that allows a user to sign-in with his or her provider account:
+
+```html
+<%@ page session="false" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<form action="<c:url value="/signin/facebook" />" method="POST">
+    <button type="submit">Sign in with Facebook</button>
+</form>
+```
+
 ## 4. Invoke APIs
 
 Finally, @Inject references to provider APIs into the objects that need them. An example @Controller that retrieves the current user's facebook friends is shown below:
