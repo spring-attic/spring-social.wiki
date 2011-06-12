@@ -86,7 +86,10 @@ Add a UsersConnectionRepository for persisting Connection data for all users:
  */
 @Bean
 public UsersConnectionRepository usersConnectionRepository() {
-    return new JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), Encryptors.noOpText());
+    JdbcUsersConnectionRepository repo = JdbcUsersConnectionRepository(dataSource,
+        connectionFactoryLocator(), Encryptors.noOpText());
+    repo.setConnectionSignUp(new SimpleConnectionSignUp());
+    return repo;
 }
 
 @Inject
@@ -120,19 +123,6 @@ public Facebook facebook() {
 }
 ```
 
-Add ConnectController that allows users to connect to providers:
-
-```java
-/**
- * The Spring MVC Controller that establishes connections to providers on behalf of users.
- */
-@Bean
-public ConnectController connectController() {
-    return new ConnectController(environment.getProperty("application.secureUrl"),
-        connectionFactoryLocator(), connectionRepository());
-}
-```
-
 Add ProviderSignInController that allows users to sign-in using their provider accounts:
 
 ```java
@@ -147,31 +137,7 @@ public ProviderSignInController providerSignInController() {
 }
 ```
 
-## 3. Create Connect Views 
-
-Create a "connect" view that allows users to establish their first connection with a provider. A sample Facebook Connect view is shown, defined in /WEB-INF/views/connect/facebookConnect.jsp:
-
-```html
-<%@ page session="false" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
-<form action="<c:url value="/connect/facebook" />" method="POST">
-    <input type="hidden" name="scope" value="email,publish_stream,offline_access" />
-    <button type="submit">Connect</button>
-</form>
-```
-
-Create a "connected" view that allows users to manage their existing connections with a provider. A sample Facebook Connected view is shown, defined in /WEB-INF/views/connect/facebookConnected.jsp:
-
-```html
-<%@ page session="false" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
-<form action="<c:url value="/connect/facebook" />" method="post">
-    <button type="submit">Disconnect</button>	
-    <input type="hidden" name="_method" value="DELETE" />
-</form>
-```
+## 3. Create Views 
 
 Create a "signin" view that allows users to sign-in with their provider account:
 
