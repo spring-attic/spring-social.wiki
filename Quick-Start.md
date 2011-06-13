@@ -128,7 +128,8 @@ Add ProviderSignInController that allows users to sign-in using their provider a
  */
 @Bean
 public ProviderSignInController providerSignInController() {
-    return new ProviderSignInController(connectionFactoryLocator(), usersConnectionRepository(), new SimpleSignInAdapter());
+    return new ProviderSignInController(connectionFactoryLocator(), usersConnectionRepository(),
+        new SimpleSignInAdapter());
 }
 ```
 
