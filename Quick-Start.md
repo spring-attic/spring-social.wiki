@@ -86,10 +86,7 @@ Add a UsersConnectionRepository for persisting Connection data for all users:
  */
 @Bean
 public UsersConnectionRepository usersConnectionRepository() {
-    JdbcUsersConnectionRepository repo = JdbcUsersConnectionRepository(dataSource,
-        connectionFactoryLocator(), Encryptors.noOpText());
-    repo.setConnectionSignUp(new SimpleConnectionSignUp());
-    return repo;
+    return JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), Encryptors.noOpText());
 }
 
 @Inject
