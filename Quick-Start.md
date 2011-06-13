@@ -129,8 +129,7 @@ Add ProviderSignInController that allows users to sign-in using their provider a
 @Bean
 public ProviderSignInController providerSignInController() {
     return new ProviderSignInController(environment.getProperty("application.secureUrl"),
-        connectionFactoryLocator(), usersConnectionRepository(),
-        connectionRepository(), new SimpleSignInAdapter());
+        connectionFactoryLocator(), usersConnectionRepository(), new SimpleSignInAdapter());
 }
 ```
 
