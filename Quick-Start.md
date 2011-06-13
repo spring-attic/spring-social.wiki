@@ -85,6 +85,7 @@ Add a UsersConnectionRepository for persisting Connection data for all users:
  * The data store for connections across all users.
  */
 @Bean
+@Scope(value="singleton", proxyMode=ScopedProxyMode.INTERFACES)
 public UsersConnectionRepository usersConnectionRepository() {
     return JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), Encryptors.noOpText());
 }
