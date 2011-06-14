@@ -100,7 +100,7 @@ public ConnectionRepository connectionRepository() {
 }
 ```
 
-Add one or more request-scoped beans for *current* user API bindings. Facebook is shown here:
+Add one or more request-scoped beans representing *current* user API bindings. Facebook is shown here:
 
 ```java
 @Bean
