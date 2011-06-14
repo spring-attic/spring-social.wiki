@@ -62,11 +62,7 @@ public class SocialConfig {
 Add a ConnectionFactoryLocator that has registered the providers your app connects to:
 
 ```java
-/**
-* When a new provider is added to the app, register its {@link ConnectionFactory} here.
-*/
 @Bean
-@Scope(value="singleton", proxyMode=ScopedProxyMode.INTERFACES)
 public ConnectionFactoryLocator connectionFactoryLocator() {
     ConnectionFactoryRegistry registry = new ConnectionFactoryRegistry();
     registry.addConnectionFactory(new FacebookConnectionFactory(environment.getProperty("facebook.clientId"),
@@ -81,13 +77,12 @@ private Environment environment;
 Add a UsersConnectionRepository for persisting Connection data for all users:
 
 ```java
-/**
- * The data store for connections across all users.
- */
 @Bean
-@Scope(value="singleton", proxyMode=ScopedProxyMode.INTERFACES)
 public UsersConnectionRepository usersConnectionRepository() {
-    return JdbcUsersConnectionRepository(dataSource, connectionFactoryLocator(), Encryptors.noOpText());
+    JdbcUsersConnectionRepository repository = new JdbcUsersConnectionRepository(dataSource, 
+        connectionFactoryLocator(), Encryptors.noOpText());
+    repository.setConnectionSignUp(new SimpleConnectionSignUp());
+    return repository;
 }
 
 @Inject
@@ -97,9 +92,6 @@ private DataSource dataSource;
 Add a ConnectionRepository for managing the *current* user's connections:
 
 ```java
-/**
- * A request-scoped bean that provides access to the current user's connections.
- */
 @Bean
 @Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)
 public ConnectionRepository connectionRepository() {
@@ -111,9 +103,6 @@ public ConnectionRepository connectionRepository() {
 Add one or more request-scoped beans for *current* user API bindings. Facebook is shown here:
 
 ```java
-/**
-* A proxy to a request-scoped bean representing the current user's primary Facebook account.
-*/
 @Bean
 @Scope(value="request", proxyMode=ScopedProxyMode.INTERFACES)	
 public Facebook facebook() {
@@ -124,9 +113,6 @@ public Facebook facebook() {
 Add ProviderSignInController that allows users to sign-in using their provider accounts:
 
 ```java
-/**
- * The Spring MVC Controller that allows users to sign-in with their provider accounts.
- */
 @Bean
 public ProviderSignInController providerSignInController() {
     return new ProviderSignInController(connectionFactoryLocator(), usersConnectionRepository(),
