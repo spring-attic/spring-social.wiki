@@ -135,7 +135,7 @@ Create a "signin" view that allows users to sign-in with their provider account:
 
 ## 4. Invoke APIs
 
-Finally, @Inject references to provider APIs into the objects that need them. An example @Controller that retrieves the current user's facebook friends is shown below:
+Finally, @Inject references to API bindings into the objects that need them. An example @Controller that retrieves the current user's facebook friends is shown below:
 
 ```java
 @Controller
