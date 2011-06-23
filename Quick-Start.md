@@ -59,7 +59,7 @@ public class SocialConfig {
 }
 ```
 
-Add a ConnectionFactoryLocator that has registered the providers your app connects to:
+Add a ConnectionFactoryLocator that has registered the providers your app should connect to:
 
 ```java
 @Bean
@@ -74,7 +74,7 @@ public ConnectionFactoryLocator connectionFactoryLocator() {
 private Environment environment;
 ```
 	
-Add a UsersConnectionRepository for persisting Connection data for all users:
+Add a UsersConnectionRepository for persisting Connection data across all users:
 
 ```java
 @Bean
