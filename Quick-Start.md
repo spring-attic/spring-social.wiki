@@ -42,7 +42,7 @@ If you're not already using Spring Security 3.1 to secure your application, you'
 <dependency>
     <groupId>org.springframework.security</groupId>
     <artifactId>spring-security-crypto</artifactId>
-    <version>${spring-security.version}</version>
+    <version>${spring-security-crypto.version}</version>
 </dependency>
 ```
 
