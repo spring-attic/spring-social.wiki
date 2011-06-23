@@ -110,7 +110,7 @@ public Facebook facebook() {
 }
 ```
 
-Add ProviderSignInController that allows users to sign-in using their provider accounts:
+Add a ProviderSignInController that allows users to sign-in using their provider accounts:
 
 ```java
 @Bean
