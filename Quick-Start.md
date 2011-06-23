@@ -36,7 +36,7 @@ Next, add the provider modules for the providers you wish to integrate into your
 
 ### Spring Security Crypto Module (Optional)
 
-If you're not already using Spring Security to secure your application, you'll need to add the standalone crypto module. This is required for OAuth1 request signing and encrypting credentials when persisting Connection data. If you're already using Spring Security, there is nothing for you to do because the crypto library comes included.
+If you're not already using Spring Security 3.1 to secure your application, you'll need to add the standalone crypto module. This is required for OAuth1 request signing and encrypting credentials when persisting Connection data. If you're already using Spring Security 3.1, there is nothing for you to do because the crypto library comes included.
 
 ```xml
 <dependency>
