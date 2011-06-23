@@ -59,7 +59,7 @@ public class SocialConfig {
 }
 ```
 
-Add a ConnectionFactoryLocator that has registered the providers your app should connect to:
+Add a ConnectionFactoryLocator that has registered the providers your app connects to:
 
 ```java
 @Bean
