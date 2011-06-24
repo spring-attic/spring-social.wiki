@@ -160,8 +160,6 @@ public class HomeController {
 
 ## 5. Enjoy using Spring Social!
 
-A executable version of this quickstart is available as a [sample application](http://github.com/SpringSource/spring-social-samples).  It includes the full [SocialConfig](https://github.com/SpringSource/spring-social-samples/blob/master/spring-social-quickstart/src/main/java/org/springframework/social/quickstart/config/SocialConfig.java) source code you may plug into your own application.
-
-This quickstart has also been adapted for a Spring 3.0.x environment. See the Spring 3.0.x-compatible version [here](https://github.com/SpringSource/spring-social-samples/blob/master/spring-social-quickstart-3.0.x).
+A executable version of this quickstart is available as a [sample application](http://github.com/SpringSource/spring-social-samples).  It includes the full [SocialConfig](https://github.com/SpringSource/spring-social-samples/blob/master/spring-social-quickstart/src/main/java/org/springframework/social/quickstart/config/SocialConfig.java) source code you may plug into your own application. A [Spring Framework 3.0.5 compatible](https://github.com/SpringSource/spring-social-samples/blob/master/spring-social-quickstart-3.0.x) version is also available.
 
 Refer to the [reference documentation](http://static.springsource.org/spring-social/docs/1.0.x/reference/html/index.html), [additional samples](http://github.com/SpringSource/spring-social-samples), and [Greenhouse](http://github.com/SpringSource/greenhouse) for more information on using Spring Social.
