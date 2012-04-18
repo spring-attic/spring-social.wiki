@@ -21,7 +21,7 @@ If you see something missing or incorrect, please let us know.
 		<td>Bitbucket</td><td>OAuth 1.0a</td><td>https://github.com/ericbottard/spring-social-bitbucket</td>
 	</tr>
 	<tr>
-		<td>bit.ly</td><td>OAuth 2</td><td></td>
+		<td>bit.ly</td><td>OAuth 2</td><td>.</td>
 	</tr>
 	<tr>
 		<td>Blippy</td><td>OAuth 1.0a</td><td></td>
