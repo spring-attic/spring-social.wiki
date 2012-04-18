@@ -2,7 +2,7 @@ Spring Social Provider Extensions
 ---------------------------------
 The web is full of APIs that Spring Social can provide connection support and API bindings for. What follows is a list of known APIs, what authorization scheme they use, and (if available) a link to an existing Spring Social extension for that API.
 
-If there is an API you're interested in that does not yet have a Spring Social extension associated with it, consider it an opportunity to contribute to the Spring Social community by creating one. Be sure to let us know where your project resides and give us a heads up on the Spring Social forum (http://forum.springsource.org/forumdisplay.php?82-Social).
+If there is an API you're interested in that does not yet have a Spring Social extension associated with it, consider it an opportunity to contribute to the Spring Social community by creating one. Be sure to let us know where your project resides and give us a heads up on the [Spring Social Forum](http://forum.springsource.org/forumdisplay.php?82-Social).
 
 <table>
 	<tr>
