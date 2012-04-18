@@ -1,0 +1,179 @@
+Spring Social Provider Extensions
+---------------------------------
+The web is full of APIs that Spring Social can provide connection support and API bindings for. What follows is a list of known APIs, what authorization scheme they use, and (if available) a link to an existing Spring Social extension for that API.
+
+If you see something missing or incorrect, please let us know.
+
+<table>
+	<tr>
+		<th>Provider</th><th>Authorization</th><th>Spring Social Project</th>
+	</tr>
+	<tr>
+		<td>500px</td><td>OAuth 1.0a</td><td>https://github.com/sachin-handiekar/spring-social-500px</td>
+	</tr>
+	<tr>
+		<td>Basecamp/37 Signals</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>Bebo</td><td>OAuth-like</td><td></td>
+	</tr>
+	<tr>
+		<td>Bitbucket</td><td>OAuth 1.0a</td><td>https://github.com/ericbottard/spring-social-bitbucket</td>
+	</tr>
+	<tr>
+		<td>bit.ly</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>Blippy</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Box.net</td><td>OAuth-like</td><td></td>
+	</tr>
+	<tr>
+		<td>CrunchBase</td><td>No Auth/Unsecured API</td><td></td>
+	</tr>
+	<tr>
+		<td>del.icio.us</td><td>HTTP Basic</td><td></td>
+	</tr>
+	<tr>
+		<td>Digg</td><td>OAuth 1.0a</td><td>https://github.com/gnp/spring-social-digg</td>
+	</tr>
+	<tr>
+		<td>Dropbox</td><td>OAuth 1.0</td><td>https://github.com/vbfischer/spring-social-dropbox</td>
+	</tr>
+	<tr>
+		<td>Etsy</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Evernote</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Facebook</td><td>OAuth 2</td><td>https://github.com/SpringSource/spring-social-facebook</td>
+	</tr>
+	<tr>
+		<td>Flickr</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Foursquare</td><td>OAuth 2</td><td>https://github.com/mattupstate/spring-social-foursquare</td>
+	</tr>
+	<tr>
+		<td>Friendster</td><td>Custom</td><td></td>
+	</tr>
+	<tr>
+		<td>GetGlue</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>Geoloqi</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>GitHub</td><td>OAuth 2</td><td>https://github.com/SpringSource/spring-social-github</td>
+	</tr>
+	<tr>
+		<td>Gliffy</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>Google</td><td>OAuth 2</td><td>https://github.com/GabiAxel/spring-social-google</td>
+	</tr>
+	<tr>
+		<td>Instagram</td><td>OAuth 2</td><td>https://github.com/mattupstate/spring-social-instagram</td>
+	</tr>
+	<tr>
+		<td>Instapaper</td><td>xAuth</td><td></td>
+	</tr>
+	<tr>
+		<td>Klout</td><td>API Key</td><td></td>
+	</tr>
+	<tr>
+		<td>last.fm</td><td>OAuth-like</td><td>https://github.com/michaellavelle/spring-social-lastfm</td>
+	</tr>
+	<tr>
+		<td>LinkedIn</td><td>OAuth 1.0a</td><td>https://github.com/SpringSource/spring-social-linkedin</td>
+	</tr>
+	<tr>
+		<td>Lockerz</td><td>HTTP Basic</td><td></td>
+	</tr>
+	<tr>
+		<td>MapMyFitness</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>Meetup</td><td>API Key</td><td></td>
+	</tr>
+	<tr>
+		<td>Mixcloud</td><td>OAuth 2</td><td>https://github.com/michaellavelle/spring-social-mixcloud</td>
+	</tr>
+	<tr>
+		<td>MySpace</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>NetFlix</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>Nk</td><td>OAuth 2</td><td>https://github.com/karpaczio/spring-social-nk</td>
+	</tr>
+	<tr>
+		<td>Photobucket</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>Pinterest</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>Plurk</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Posterous</td><td>HTTP Basic</td><td></td>
+	</tr>
+	<tr>
+		<td>Rotten Tomatoes</td><td>API Key</td><td></td>
+	</tr>
+	<tr>
+		<td>Salesforce Chatter</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>Salesforce Force.com</td><td>OAuth 2</td><td>https://github.com/umut/spring-social-salesforce</td>
+	</tr>
+	<tr>
+		<td>SlideShare</td><td>API Key</td><td></td>
+	</tr>
+	<tr>
+		<td>SmugMug</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>SoundCloud</td><td>OAuth 2</td><td>https://github.com/michaellavelle/spring-social-soundcloud</td>
+	</tr>
+	<tr>
+		<td>Springpad</td><td>OAuth 1.0</td><td></td>
+	</tr>
+	<tr>
+		<td>StumbleUpon Badge API</td><td>No Auth/Unsecured API</td><td></td>
+	</tr>
+	<tr>
+		<td>TripIt</td><td>OAuth 1.0</td><td>https://github.com/SpringSource/spring-social-tripit</td>
+	</tr>
+	<tr>
+		<td>Tumblr</td><td>OAuth 1.0a</td><td>https://github.com/sdouglass/spring-social-tumblr</td>
+	</tr>
+	<tr>
+		<td>Twitter</td><td>OAuth 1.0a</td><td>https://github.com/SpringSource/spring-social-twitter</td>
+	</tr>
+	<tr>
+		<td>Viadeo</td><td>OAuth 2</td><td>https://github.com/Treydone/spring-social-viadeo</td>
+	</tr>
+	<tr>
+		<td>Vimeo</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Vkontakte</td><td>OAuth 2</td><td>https://github.com/vkolodrevskiy/spring-social-vkontakte</td>
+	</tr>
+	<tr>
+		<td>Weibo</td><td>OAuth 1.0a</td><td>https://github.com/vergnes/spring-social-weibo</td>
+	</tr>
+	<tr>
+		<td>Windows Live</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
+		<td>Yammer</td><td>OAuth 1.0a</td><td>https://github.com/magott/spring-social-yammer</td>
+	</tr>
+	<tr>
+		<td>Yelp</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+</table>
