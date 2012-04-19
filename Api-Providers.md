@@ -106,7 +106,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>NetFlix</td><td>OAuth 1.0</td><td></td>
 	</tr>
 	<tr>
-		<td>Nk</td><td>OAuth 2</td><td><a href="https://github.com/karpaczio/spring-social-nk<">https://github.com/karpaczio/spring-social-nk</a></td>
+		<td>Nk</td><td>OAuth 2</td><td><a href="https://github.com/karpaczio/spring-social-nk">https://github.com/karpaczio/spring-social-nk</a></td>
 	</tr>
 	<tr>
 		<td>Photobucket</td><td>OAuth 1.0</td><td></td>
