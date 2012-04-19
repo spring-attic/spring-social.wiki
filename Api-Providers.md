@@ -154,6 +154,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Twitter</td><td>OAuth 1.0a</td><td>https://github.com/SpringSource/spring-social-twitter</td>
 	</tr>
 	<tr>
+		<td>Urban Airship</td><td>HTTP Basic</td><td>https://github.com/SpringSource/spring-mobile-urbanairship</td>
+	</tr>
+	<tr>
 		<td>Viadeo</td><td>OAuth 2</td><td>https://github.com/Treydone/spring-social-viadeo</td>
 	</tr>
 	<tr>
