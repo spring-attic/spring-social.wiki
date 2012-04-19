@@ -7,7 +7,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<th>Provider</th><th>Authorization</th><th>Spring Social Project</th>
 	</tr>
 	<tr>
-		<td>500px</td><td>OAuth 1.0a</td><td>(https://github.com/sachin-handiekar/spring-social-500px</td>
+		<td>500px</td><td>OAuth 1.0a</td><td><a href="https://github.com/sachin-handiekar/spring-social-500px">https://github.com/sachin-handiekar/spring-social-500px</a></td>
 	</tr>
 	<tr>
 		<td>Basecamp/37 Signals</td><td>OAuth 2</td><td></td>
@@ -16,7 +16,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Bebo</td><td>OAuth-like</td><td></td>
 	</tr>
 	<tr>
-		<td>Bitbucket</td><td>OAuth 1.0a</td><td>https://github.com/ericbottard/spring-social-bitbucket</td>
+		<td>Bitbucket</td><td>OAuth 1.0a</td><td><a href="https://github.com/ericbottard/spring-social-bitbucket">https://github.com/ericbottard/spring-social-bitbucket</a></td>
 	</tr>
 	<tr>
 		<td>bit.ly</td><td>OAuth 2</td><td></td>
@@ -34,7 +34,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>del.icio.us</td><td>HTTP Basic</td><td></td>
 	</tr>
 	<tr>
-		<td>Digg</td><td>OAuth 1.0a</td><td>https://github.com/gnp/spring-social-digg</td>
+		<td>Digg</td><td>OAuth 1.0a</td><td><a href="https://github.com/gnp/spring-social-digg">https://github.com/gnp/spring-social-digg</a></td>
 	</tr>
 	<tr>
 		<td>Dropbox</td><td>OAuth 1.0</td><td>https://github.com/vbfischer/spring-social-dropbox</td>
