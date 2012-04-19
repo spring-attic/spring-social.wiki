@@ -49,7 +49,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Facebook</td><td>OAuth 2</td><td>https://github.com/SpringSource/spring-social-facebook</td>
 	</tr>
 	<tr>
-		<td>Flickr</td><td>OAuth 1.0a</td><td></td>
+		<td>Flickr</td><td>OAuth 1.0a</td><td>https://github.com/ranjan-rk/spring-social-flickr</td>
 	</tr>
 	<tr>
 		<td>Foursquare</td><td>OAuth 2</td><td>https://github.com/mattupstate/spring-social-foursquare</td>
