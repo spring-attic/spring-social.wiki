@@ -7,7 +7,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<th>Provider</th><th>Authorization</th><th>Spring Social Project</th>
 	</tr>
 	<tr>
-		<td>500px</td><td>OAuth 1.0a</td><td>https://github.com/sachin-handiekar/spring-social-500px</td>
+		<td>500px</td><td>OAuth 1.0a</td><td>(https://github.com/sachin-handiekar/spring-social-500px</td>
 	</tr>
 	<tr>
 		<td>Basecamp/37 Signals</td><td>OAuth 2</td><td></td>
