@@ -172,7 +172,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Windows Live</td><td>OAuth 2</td><td></td>
 	</tr>
 	<tr>
-		<td>Yammer</td><td>OAuth 1.0a</td><td><a href="https://github.com/magott/spring-social-yammer">https://github.com/magott/spring-social-yammer</a></td>
+		<td>Yammer</td><td>OAuth 2</td><td><a href="https://github.com/magott/spring-social-yammer">https://github.com/magott/spring-social-yammer</a></td>
 	</tr>
 	<tr>
 		<td>Yelp</td><td>OAuth 1.0a</td><td></td>
