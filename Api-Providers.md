@@ -94,7 +94,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>MapMyFitness</td><td>OAuth 1.0</td><td></td>
 	</tr>
 	<tr>
-		<td>Meetup</td><td>API Key</td><td></td>
+		<td>Meetup</td><td>API Key, OAuth 1.0a, OAuth 2</td><td></td>
 	</tr>
 	<tr>
 		<td>Mixcloud</td><td>OAuth 2</td><td><a href="https://github.com/michaellavelle/spring-social-mixcloud">https://github.com/michaellavelle/spring-social-mixcloud</a></td>
