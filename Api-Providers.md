@@ -97,6 +97,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Meetup</td><td>API Key, OAuth 1.0a, OAuth 2</td><td></td>
 	</tr>
 	<tr>
+		<td>Miso</td><td>OAuth 1.0a</td><td><a href="https://github.com/mfirry/spring-social-miso">https://github.com/mfirry/spring-social-miso</a></td>
+	</tr>
+	<tr>
 		<td>Mixcloud</td><td>OAuth 2</td><td><a href="https://github.com/michaellavelle/spring-social-mixcloud">https://github.com/michaellavelle/spring-social-mixcloud</a></td>
 	</tr>
 	<tr>
@@ -169,7 +172,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Weibo</td><td>OAuth 1.0a</td><td><a href="https://github.com/vergnes/spring-social-weibo">https://github.com/vergnes/spring-social-weibo</a></td>
 	</tr>
 	<tr>
-		<td>Windows Live</td><td>OAuth 2</td><td></td>
+		<td>Windows Live</td><td>OAuth 2</td><td><a href="https://github.com/sachin-handiekar/spring-social-live">https://github.com/sachin-handiekar/spring-social-live</a></td>
 	</tr>
 	<tr>
 		<td>Yammer</td><td>OAuth 2</td><td><a href="https://github.com/magott/spring-social-yammer">https://github.com/magott/spring-social-yammer</a></td>
