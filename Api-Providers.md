@@ -112,6 +112,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Nk</td><td>OAuth 2</td><td><a href="https://github.com/karpaczio/spring-social-nk">https://github.com/karpaczio/spring-social-nk</a></td>
 	</tr>
 	<tr>
+		<td>Pastebin</td><td>API Key</td><td></td>
+	</tr>
+	<tr>
 		<td>Photobucket</td><td>OAuth 1.0</td><td></td>
 	</tr>
 	<tr>
