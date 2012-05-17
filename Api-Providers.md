@@ -97,6 +97,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Meetup</td><td>API Key, OAuth 1.0a, OAuth 2</td><td></td>
 	</tr>
 	<tr>
+		<td>MerchantCircle</td><td>xAuth</td><td></td>
+	</tr>
+	<tr>
 		<td>Miso</td><td>OAuth 1.0a</td><td><a href="https://github.com/mfirry/spring-social-miso">https://github.com/mfirry/spring-social-miso</a></td>
 	</tr>
 	<tr>
@@ -125,6 +128,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 	</tr>
 	<tr>
 		<td>Posterous</td><td>HTTP Basic</td><td></td>
+	</tr>
+	<tr>
+		<td>renren.com</td><td>OAuth 2</td><td></td>
 	</tr>
 	<tr>
 		<td>Rotten Tomatoes</td><td>API Key</td><td></td>
