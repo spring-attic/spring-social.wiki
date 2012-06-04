@@ -49,6 +49,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Facebook</td><td>OAuth 2</td><td><a href="https://github.com/SpringSource/spring-social-facebook">https://github.com/SpringSource/spring-social-facebook</a></td>
 	</tr>
 	<tr>
+		<td>Flattr</td><td>OAuth 2</td><td><a href="https://github.com/shred/flattr4j">https://github.com/shred/flattr4j</a></td>
+	</tr>
+	<tr>
 		<td>Flickr</td><td>OAuth 1.0a</td><td><a href="https://github.com/ranjan-rk/spring-social-flickr">https://github.com/ranjan-rk/spring-social-flickr</a></td>
 	</tr>
 	<tr>
