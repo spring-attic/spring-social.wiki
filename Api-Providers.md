@@ -61,6 +61,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Friendster</td><td>Custom</td><td></td>
 	</tr>
 	<tr>
+		<td>GeekList</td><td>OAuth 1.0a</td><td><a href="https://github.com/robhinds/spring-social-geeklist">https://github.com/robhinds/spring-social-geeklist</a></td>
+        </tr>
+	<tr>
 		<td>GetGlue</td><td>OAuth 1.0</td><td></td>
 	</tr>
 	<tr>
