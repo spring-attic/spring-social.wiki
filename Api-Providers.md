@@ -82,6 +82,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Google</td><td>OAuth 2</td><td><a href="https://github.com/GabiAxel/spring-social-google">https://github.com/GabiAxel/spring-social-google</a></td>
 	</tr>
 	<tr>
+		<td>HootSuite</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
 		<td>Instagram</td><td>OAuth 2</td><td><a href="https://github.com/mattupstate/spring-social-instagram">https://github.com/mattupstate/spring-social-instagram</a></td>
 	</tr>
 	<tr>
