@@ -14,6 +14,7 @@ h1. Step-by-step (the short version)
 # Sync up with upstream to keep your working copy's master branch and issue branch up to date: (<code>$ git fetch upstream; git checkout master; git rebase upstream/master; git checkout my-work; git rebase master</code>)
 # Repeat steps 6-8 until your work is complete
 # Push your changes to GitHub (<code>$ git push origin my-work</code>)
+# Sign the Individual Contributor Agreement at https://support.springsource.com/spring_committer_signup
 # Send us a pull request on GitHub (click the Pull Request button)
 
 h1. Step-by-step (the long version)
@@ -133,4 +134,3 @@ h2. Send Spring Social a pull request on github
 p. After pushing your changes to your GitHub repository and once you're ready to submit your changes to be merged into the Spring Social master, click the "Pull Request" button.
 
 p. Github will notify us about your change. After we review it, we'll either merge it into the master or comment on it with suggestions.
-
