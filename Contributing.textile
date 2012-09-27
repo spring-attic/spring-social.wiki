@@ -14,8 +14,8 @@ h1. Step-by-step (the short version)
 # Sync up with upstream to keep your working copy's master branch and issue branch up to date: (<code>$ git fetch upstream; git checkout master; git rebase upstream/master; git checkout my-work; git rebase master</code>)
 # Repeat steps 6-8 until your work is complete
 # Push your changes to GitHub (<code>$ git push origin my-work</code>)
-# Sign the Individual Contributor Agreement at https://support.springsource.com/spring_committer_signup
 # Send us a pull request on GitHub (click the Pull Request button)
+# Sign the "Individual Contributor Agreement"::https://support.springsource.com/spring_committer_signup
 
 h1. Step-by-step (the long version)
 
@@ -134,3 +134,13 @@ h2. Send Spring Social a pull request on github
 p. After pushing your changes to your GitHub repository and once you're ready to submit your changes to be merged into the Spring Social master, click the "Pull Request" button.
 
 p. Github will notify us about your change. After we review it, we'll either merge it into the master or comment on it with suggestions.
+
+h2. Sign the Individual Contributor Agreement
+
+p. In order to protect both parties, we ask that you sign the "Individual Contributor Agreement"::https://support.springsource.com/spring_committer_signup prior to us merging your pull request.
+
+p. Note that you only need to sign the agreement once. There is no need to sign it for every pull request.
+
+p. Also note that if you are contributing to Spring Social in the form of an extension project that you will maintain, there is no need to sign the agreement. For example, if you contribute to Spring Social Core or Spring Social's Facebook, Twitter, LinkedIn, TripIt, or GitHub modules, then you must sign the agreement. If, however, you are creating a new module and that module will remain your project, then you are not required to sign the agreement.
+
+
