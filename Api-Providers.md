@@ -211,7 +211,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Weibo</td><td>OAuth 1.0a</td><td><a href="https://github.com/vergnes/spring-social-weibo">https://github.com/vergnes/spring-social-weibo</a></td>
 	</tr>
 	<tr>
-		<td>Windows Live/Microsoft (Hotmail, Messenger, Xbox)/td><td>OAuth 2</td><td><a href="https://github.com/sachin-handiekar/spring-social-live">https://github.com/sachin-handiekar/spring-social-live</a></td>
+		<td>Windows Live/Microsoft (Hotmail, Messenger, Xbox)</td><td>OAuth 2</td><td><a href="https://github.com/sachin-handiekar/spring-social-live">https://github.com/sachin-handiekar/spring-social-live</a></td>
 	</tr>
 	<tr>
 		<td>Xero</td><td>OAuth 1.0a</td><td></td>
