@@ -9,6 +9,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 	<tr>
 		<td>500px</td><td>OAuth 1.0a</td><td><a href="https://github.com/sachin-handiekar/spring-social-500px">https://github.com/sachin-handiekar/spring-social-500px</a></td>
 	</tr>
+	<tr>
+		<td>AllPlayers.com</td><td>OAuth 1.0</td><td></td>
+	</tr>
         <tr>
 		<td>App.net</td><td>OAuth 2</td><td><a href="https://github.com/arikg/spring-social-appdotnet">https://github.com/arikg/spring-social-appdotnet</a></td>
 	</tr>
@@ -56,6 +59,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 	</tr>
 	<tr>
 		<td>Flickr</td><td>OAuth 1.0a</td><td><a href="https://github.com/ranjan-rk/spring-social-flickr">https://github.com/ranjan-rk/spring-social-flickr</a></td>
+	</tr>
+	<tr>
+		<td>Formstack</td><td>OAuth 2</td><td></td>
 	</tr>
 	<tr>
 		<td>Foursquare</td><td>OAuth 2</td><td><a href="https://github.com/mattupstate/spring-social-foursquare">https://github.com/mattupstate/spring-social-foursquare</a></td>
@@ -118,13 +124,16 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Mixcloud</td><td>OAuth 2</td><td><a href="https://github.com/michaellavelle/spring-social-mixcloud">https://github.com/michaellavelle/spring-social-mixcloud</a></td>
 	</tr>
 	<tr>
-		<td>MySpace</td><td>OAuth 1.0</td><td></td>
+		<td>MySpace</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
-		<td>NetFlix</td><td>OAuth 1.0</td><td></td>
+		<td>NetFlix</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
 		<td>Nk</td><td>OAuth 2</td><td><a href="https://github.com/karpaczio/spring-social-nk">https://github.com/karpaczio/spring-social-nk</a></td>
+	</tr>
+	<tr>
+		<td>OpenTable</td><td>1.0a</td><td></td>
 	</tr>
 	<tr>
 		<td>Pastebin</td><td>API Key</td><td></td>
@@ -148,7 +157,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Rotten Tomatoes</td><td>API Key</td><td></td>
 	</tr>
 	<tr>
-		<td>Salesforce Chatter</td><td>OAuth 2</td><td></td>
+		<td>Salesforce Chatter</td><td>OAuth 1.0a / OAuth 2</td><td></td>
 	</tr>
 	<tr>
 		<td>Salesforce Force.com</td><td>OAuth 2</td><td><a href="https://github.com/umut/spring-social-salesforce">https://github.com/umut/spring-social-salesforce</a></td>
@@ -166,6 +175,12 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Springpad</td><td>OAuth 1.0</td><td></td>
 	</tr>
 	<tr>
+		<td>StatusNet</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Stripe.com</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
 		<td>StumbleUpon Badge API</td><td>No Auth/Unsecured API</td><td></td>
 	</tr>
 	<tr>
@@ -181,6 +196,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Urban Airship</td><td>HTTP Basic</td><td><a href="https://github.com/SpringSource/spring-mobile-urbanairship">https://github.com/SpringSource/spring-mobile-urbanairship</a></td>
 	</tr>
 	<tr>
+		<td>Veevop</td><td>OAuth 2</td><td></td>
+	</tr>
+	<tr>
 		<td>Viadeo</td><td>OAuth 2</td><td><a href="https://github.com/Treydone/spring-social-viadeo">https://github.com/Treydone/spring-social-viadeo</a></td>
 	</tr>
 	<tr>
@@ -193,7 +211,13 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Weibo</td><td>OAuth 1.0a</td><td><a href="https://github.com/vergnes/spring-social-weibo">https://github.com/vergnes/spring-social-weibo</a></td>
 	</tr>
 	<tr>
-		<td>Windows Live</td><td>OAuth 2</td><td><a href="https://github.com/sachin-handiekar/spring-social-live">https://github.com/sachin-handiekar/spring-social-live</a></td>
+		<td>Windows Live/Microsoft (Hotmail, Messenger, Xbox)/td><td>OAuth 2</td><td><a href="https://github.com/sachin-handiekar/spring-social-live">https://github.com/sachin-handiekar/spring-social-live</a></td>
+	</tr>
+	<tr>
+		<td>Xero</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
+		<td>Yahoo!</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
 		<td>Yammer</td><td>OAuth 2</td><td><a href="https://github.com/magott/spring-social-yammer">https://github.com/magott/spring-social-yammer</a></td>
