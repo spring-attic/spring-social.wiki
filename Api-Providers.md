@@ -208,7 +208,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Viadeo</td><td>OAuth 2</td><td><a href="https://github.com/Treydone/spring-social-viadeo">https://github.com/Treydone/spring-social-viadeo</a></td>
 	</tr>
 	<tr>
-		<td>Vimeo</td><td>OAuth 1.0a</td><td></td>
+		<td>Vimeo</td><td>OAuth 1.0a</td><td>https://github.com/soldierkam/spring-social-vimeo</td>
 	</tr>
 	<tr>
 		<td>Vkontakte</td><td>OAuth 2</td><td><a href="https://github.com/vkolodrevskiy/spring-social-vkontakte">https://github.com/vkolodrevskiy/spring-social-vkontakte</a></td>
