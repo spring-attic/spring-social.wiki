@@ -33,6 +33,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 	<tr>
 		<td>Box.net</td><td>OAuth-like</td><td></td>
 	</tr>
+        <tr>
+                <td>Crowdtilt</td><td>HTTP Basic</td><td></td>
+        </tr>
 	<tr>
 		<td>CrunchBase</td><td>No Auth/Unsecured API</td><td></td>
 	</tr>
