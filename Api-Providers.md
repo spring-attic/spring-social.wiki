@@ -49,6 +49,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Dropbox</td><td>OAuth 1.0</td><td><a href="https://github.com/vbfischer/spring-social-dropbox">https://github.com/vbfischer/spring-social-dropbox</a></td>
 	</tr>
 	<tr>
+		<td>E*Trade</td><td>OAuth 1.0a</td><td></td>
+	</tr>
+	<tr>
 		<td>Etsy</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
