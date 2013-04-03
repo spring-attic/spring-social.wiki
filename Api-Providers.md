@@ -106,6 +106,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Intuit Quickbooks Online</td><td>OAuth 1.0a</td><td><a href="https://github.com/jeffxor/spring-social-intuit">https://github.com/jeffxor/spring-social-intuit</a></td>
 	</tr>
 	<tr>
+		<td>Khan Academy</td><td>OAuth 2</td><td><a href="https://github.com/nerdability/spring-social-khan-academy">https://github.com/nerdability/spring-social-khan-academy</a></td>
+	</tr>
+	<tr>
 		<td>Klout</td><td>API Key</td><td></td>
 	</tr>
 	<tr>
