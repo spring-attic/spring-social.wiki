@@ -103,7 +103,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Instapaper</td><td>xAuth</td><td></td>
 	</tr>
 	<tr>
-		<td>Intuit Quickbooks Online</td><td>OAuth 1.0a</td><td>https://github.com/jeffxor/spring-social-intuit</td>
+		<td>Intuit Quickbooks Online</td><td>OAuth 1.0a</td><td><a href="https://github.com/jeffxor/spring-social-intuit">https://github.com/jeffxor/spring-social-intuit</a></td>
 	</tr>
 	<tr>
 		<td>Klout</td><td>API Key</td><td></td>
