@@ -31,7 +31,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Blippy</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
-		<td>Box.net</td><td>OAuth-like</td><td></td>
+		<td>Box.net</td><td>OAuth 2</td><td></td>
 	</tr>
         <tr>
                 <td>Crowdtilt</td><td>HTTP Basic</td><td></td>
