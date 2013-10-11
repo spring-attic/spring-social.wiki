@@ -180,6 +180,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 	<tr>
 		<td>SmugMug</td><td>OAuth 1.0</td><td></td>
 	</tr>
+        <tr>
+		<td>SmartCloud</td><td>OAuth 2</td><td><a href="https://github.com/silanis/spring-social-smartcloud">https://github.com/silanis/spring-social-smartcloud</a></td>
+	</tr>
 	<tr>
 		<td>SoundCloud</td><td>OAuth 2</td><td><a href="https://github.com/michaellavelle/spring-social-soundcloud">https://github.com/michaellavelle/spring-social-soundcloud</a></td>
 	</tr>
