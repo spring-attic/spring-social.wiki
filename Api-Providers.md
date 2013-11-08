@@ -28,7 +28,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>bit.ly</td><td>OAuth 2</td><td></td>
 	</tr>
 	<tr>
-		<td>Box.net</td><td>OAuth 2</td><td>https://github.com/silanis/spring-social-box</td>
+		<td>Box.net</td><td>OAuth 2</td><td><a href="https://github.com/silanis/spring-social-box">https://github.com/silanis/spring-social-box</a></td>
 	</tr>
         <tr>
                 <td>Crowdtilt</td><td>HTTP Basic</td><td></td>
