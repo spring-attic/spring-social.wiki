@@ -52,7 +52,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Etsy</td><td>OAuth 1.0a</td><td></td>
 	</tr>
 	<tr>
-		<td>Evernote</td><td>OAuth 1.0a</td><td><a href="https://github.com/ttddyy/spring-social-evernote</a></td>
+		<td>Evernote</td><td>OAuth 1.0a</td><td><a href="https://github.com/ttddyy/spring-social-evernote">https://github.com/ttddyy/spring-social-evernote</a></td>
 	</tr>
 	<tr>
 		<td>Facebook</td><td>OAuth 2</td><td><a href="https://github.com/SpringSource/spring-social-facebook">https://github.com/SpringSource/spring-social-facebook</a></td>
