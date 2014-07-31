@@ -142,6 +142,9 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Nk</td><td>OAuth 2</td><td><a href="https://github.com/karpaczio/spring-social-nk">https://github.com/karpaczio/spring-social-nk</a></td>
 	</tr>
 	<tr>
+		<td>Office365</td><td>OAuth 2</td><td><a href="https://github.com/silanis/spring-social-office365">https://github.com/silanis/spring-social-office365</a></td>
+	</tr>
+	<tr>
 		<td>OpenID</td><td>(OpenID)</td><td><a href="https://github.com/molindo/spring-social-openid/">https://github.com/molindo/spring-social-openid/</a></td>
 	</tr>
 	<tr>
