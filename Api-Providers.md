@@ -178,7 +178,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>Salesforce Force.com</td><td>OAuth 2</td><td><a href="https://github.com/umut/spring-social-salesforce">https://github.com/umut/spring-social-salesforce</a></td>
 	</tr>
 	<tr>
-		<td>SlideShare</td><td>API Key</td><td></td>
+		<td>SlideShare</td><td>API Key</td><td><a href="https://github.com/ttddyy/spring-social-slideshare">https://github.com/ttddyy/spring-social-slideshare</a></td>
 	</tr>
 	<tr>
 		<td>SmugMug</td><td>OAuth 1.0</td><td></td>
