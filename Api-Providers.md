@@ -151,7 +151,7 @@ If there is an API you're interested in that does not yet have a Spring Social e
 		<td>OpenTable</td><td>1.0a</td><td></td>
 	</tr>
 	<tr>
-		<td>ORCID</td><td>OAuth 2</td><td><a href="https://github.com/yucigou/spring-social-orcid">https://github.com/yucigou/spring-social-orcid</a></td>
+		<td>ORCID</td><td>OAuth 2</td><td><a href="https://github.com/EuropePMC/spring-social-orcid">https://github.com/EuropePMC/spring-social-orcid</a></td>
 	</tr>
 	<tr>
 		<td>Pastebin</td><td>API Key</td><td></td>
